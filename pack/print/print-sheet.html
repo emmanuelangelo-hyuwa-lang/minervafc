@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<script src="./doc-page.js"></script>
+<style>doc-page:not(:defined){visibility:hidden}body{margin:0;font-family:Archivo,sans-serif;color:#0A0A0A}a{color:#0B3D2E}a:hover{color:#B89B5E}</style>
+</helmet>
+<doc-page>
+  <section class="page" id="s1" data-screen-label="01 Business cards front" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.15in;background:#FFFFFF">
+    <div style="font-size:9pt;letter-spacing:0.2em;font-weight:600">BUSINESS CARDS · FRONT · 3.5 × 2 IN · CUT ON GREY LINES</div>
+    <div style="display:grid;grid-template-columns:repeat(2,3.5in);grid-auto-rows:2in;outline:0.5pt solid #9a9a9a">
+      <sc-for list="{{ ten }}" as="n" hint-placeholder-count="10">
+        <div style="background:#0A0A0A;display:flex;align-items:center;justify-content:center;border:0.5pt solid #9a9a9a;box-sizing:border-box">
+          <img src="../logo/svg/horizontal/minerva-horizontal-white.svg" alt="" style="width:2.5in">
+        </div>
+      </sc-for>
+    </div>
+  </section>
+  <section class="page" id="s2" data-screen-label="02 Business cards back" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.15in;background:#FFFFFF">
+    <div style="font-size:9pt;letter-spacing:0.2em;font-weight:600">BUSINESS CARDS · BACK · EDIT NAMES BEFORE PRINTING</div>
+    <div style="display:grid;grid-template-columns:repeat(2,3.5in);grid-auto-rows:2in;outline:0.5pt solid #9a9a9a">
+      <sc-for list="{{ ten }}" as="n" hint-placeholder-count="10">
+        <div style="background:#FFFFFF;display:grid;grid-template-columns:0.7in 1fr;gap:0.2in;align-items:center;padding:0.25in;border:0.5pt solid #9a9a9a;box-sizing:border-box">
+          <img src="../logo/svg/mark/minerva-mark-black.svg" alt="" style="width:0.7in">
+          <div style="display:flex;flex-direction:column;gap:0.04in;border-left:2px solid #0A0A0A;padding-left:0.18in">
+            <div style="font-size:11pt;font-weight:700">Full Name</div>
+            <div style="font-size:8pt;letter-spacing:0.18em;font-weight:600;color:#0B3D2E">ROLE</div>
+            <div style="font-size:8pt;line-height:1.5;margin-top:0.06in">name@minervafc.com<br>+00 000 000 000</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+  <section class="page" id="s3" data-screen-label="03 Stickers" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.2in;background:#FFFFFF">
+    <div style="font-size:9pt;letter-spacing:0.2em;font-weight:600">STICKERS · 3 IN ROUND · FOR DIE-CUT OR SCISSORS</div>
+    <div style="display:grid;grid-template-columns:repeat(2,3in);grid-auto-rows:3in;gap:0.35in">
+      <sc-for list="{{ stickers }}" as="s" hint-placeholder-count="6">
+        <div style="border-radius:50%;background:{{ s.bg }};display:flex;align-items:center;justify-content:center;outline:0.5pt dashed #9a9a9a;outline-offset:0.06in">
+          <img src="{{ s.src }}" alt="" style="height:2.1in">
+        </div>
+      </sc-for>
+    </div>
+  </section>
+</doc-page>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const L = '../logo/svg/';
+    return {
+      ten: Array.from({ length: 10 }, (_, i) => i),
+      stickers: [
+        { bg: '#0A0A0A', src: L + 'mark/minerva-mark-white.svg' },
+        { bg: '#0B3D2E', src: L + 'mark/minerva-mark-gold.svg' },
+        { bg: '#FFFFFF', src: L + 'stacked/minerva-stacked-black.svg' },
+        { bg: '#B89B5E', src: L + 'mark/minerva-mark-black.svg' },
+        { bg: '#0B3D2E', src: L + 'stacked/minerva-stacked-white.svg' },
+        { bg: '#0A0A0A', src: L + 'stacked/minerva-stacked-gold.svg' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
