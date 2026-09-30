@@ -56,7 +56,7 @@
     navLinks.prepend(indicator);
 
     const wide = () => window.matchMedia("(min-width: 761px)").matches;
-    const current = () => navLinks.querySelector('a[aria-current="true"]');
+    const current = () => navLinks.querySelector('a[aria-current="page"]');
 
     moveIndicator = (link = current()) => {
       if (!wide()) return;
@@ -76,6 +76,8 @@
       navLinks.addEventListener(ev, () => navLinks.classList.remove("nav__links--pressed"))
     );
     window.addEventListener("resize", () => moveIndicator());
+    // fonts change link widths, so place it once type has settled
+    document.fonts?.ready.then(() => requestAnimationFrame(() => moveIndicator()));
   }
 
   /* ============================================================
@@ -92,48 +94,34 @@
   toTop?.addEventListener("click", () => scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
 
   /* ============================================================
-     DIRECTORY · scroll spy for the tree and the top nav
+     DIRECTORY · scroll spy for in-page entries (the logo page)
      ============================================================ */
-  const dirLinks = $$("[data-dir]");
-  const spied = $$("[data-spy]");
-  // top-nav item that owns each directory entry
-  const navFor = { logo: "logo", mark: "logo", horizontal: "logo", stacked: "logo", icons: "icons", print: "print", colour: "colour", type: "type", usage: "type" };
-
-  function setActive(id) {
-    dirLinks.forEach((a) => {
-      const on = a.dataset.dir === id || (id === "logo" && a.dataset.dir === "mark");
-      a.classList.toggle("is-active", on);
-    });
-    const owner = navFor[id];
-    navLinks?.querySelectorAll("a").forEach((a) => {
-      if (owner && a.getAttribute("href") === `#${owner}`) a.setAttribute("aria-current", "true");
-      else a.removeAttribute("aria-current");
-    });
-    moveIndicator();
-  }
+  const spyLinks = $$("[data-spy-link]");
+  const spied = spyLinks.map((a) => document.getElementById(a.dataset.spyLink)).filter(Boolean);
 
   let spyTicking = false;
   function spy() {
     spyTicking = false;
     const line = innerHeight * 0.3;
-    let active = null;
+    let active = spied[0]?.id;
     for (const el of spied) {
       if (el.getBoundingClientRect().top <= line) active = el.id;
     }
-    // hero is on screen: nothing is current
-    setActive(active);
+    spyLinks.forEach((a) => a.classList.toggle("is-active", a.dataset.spyLink === active));
   }
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!spyTicking) {
-        spyTicking = true;
-        requestAnimationFrame(spy);
-      }
-    },
-    { passive: true }
-  );
-  spy();
+  if (spied.length) {
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!spyTicking) {
+          spyTicking = true;
+          requestAnimationFrame(spy);
+        }
+      },
+      { passive: true }
+    );
+    spy();
+  }
 
   // on small screens the directory is collapsible; start it closed there
   const dir = $("#dir");
@@ -142,7 +130,7 @@
   syncDir();
   small.addEventListener("change", syncDir);
   dir?.addEventListener("click", (e) => {
-    if (small.matches && e.target.closest("a[data-dir]")) dir.open = false;
+    if (small.matches && e.target.closest(".dir__tree a")) dir.open = false;
   });
 
   /* ============================================================

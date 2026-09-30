@@ -156,6 +156,8 @@ img {
   padding: 10px 12px 10px 18px;
   border-radius: 999px;
   transition: box-shadow 0.4s, background 0.4s;
+  /* left: 50% would otherwise cap the shrink-to-fit width at half the viewport */
+  width: max-content;
   max-width: calc(100vw - 32px);
 }
 
@@ -175,6 +177,7 @@ img {
   white-space: nowrap;
   font-size: 1.22rem;
   line-height: 1;
+  flex-shrink: 0;
 }
 
 .nav__logo img {
@@ -202,7 +205,7 @@ img {
 }
 
 .nav__links a:hover,
-.nav__links a[aria-current="true"] {
+.nav__links a[aria-current="page"] {
   color: var(--ink);
 }
 
@@ -320,7 +323,7 @@ img {
     border-radius: 14px;
   }
 
-  .nav__links a[aria-current="true"] {
+  .nav__links a[aria-current="page"] {
     background: rgba(255, 255, 255, 0.09);
   }
 }
@@ -1687,4 +1690,316 @@ body.loaded .hero__line-inner {
 .seg a:active {
   color: #120e05;
   background: var(--accent);
+}
+
+/* ============================================================
+   MULTI-PAGE
+   ============================================================ */
+
+/* crossfade between pages; the nav and grain stay put */
+@view-transition {
+  navigation: auto;
+}
+
+.nav {
+  view-transition-name: nav;
+}
+
+.grain {
+  view-transition-name: grain;
+}
+
+::view-transition-old(root) {
+  animation: page-out 0.26s var(--ease-out) both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 0.42s var(--ease-out) both;
+}
+
+::view-transition-group(nav),
+::view-transition-group(grain) {
+  animation-duration: 0.01ms;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ---------- sub-page header ---------- */
+.page-head {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 160px 28px 8px;
+}
+
+.page-head__title {
+  font-size: clamp(2.4rem, 5.6vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  margin-bottom: 16px;
+}
+
+.page-head__title em {
+  font-weight: 400;
+  color: var(--ink-dim);
+}
+
+.page-head + .lib {
+  padding-top: 48px;
+}
+
+/* ---------- overview: one card per folder ---------- */
+.tour {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 88px 28px 40px;
+}
+
+.tour__grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+}
+
+.tour__card {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* the last two share the bottom row */
+.tour__card:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+.tour__art {
+  height: 190px;
+  margin: 8px 8px 0;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--brand-black);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.tour__art img {
+  max-height: 72%;
+  max-width: 70%;
+  object-fit: contain;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.tour__art--dark img[src$=".png"] {
+  border-radius: 14px;
+}
+
+.tour__card:hover .tour__art img {
+  transform: scale(1.05);
+}
+
+.tour__swatches {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.tour__swatches i {
+  flex: 1;
+  background: var(--c);
+  transition: flex 0.6s var(--ease-out);
+}
+
+.tour__swatches i:hover {
+  flex: 1.6;
+}
+
+.tour__type {
+  font-family: var(--font-brand);
+  font-weight: 600;
+  font-stretch: 112%;
+  letter-spacing: 0.32em;
+  font-size: clamp(1.2rem, 2.6vw, 2rem);
+  white-space: nowrap;
+  transition: letter-spacing 0.6s var(--ease-out);
+}
+
+.tour__card:hover .tour__type {
+  letter-spacing: 0.4em;
+}
+
+.tour__body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.tour__idx {
+  color: var(--ink-faint);
+  font-size: 0.7rem;
+  margin-bottom: 8px;
+}
+
+.tour__body h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 6px;
+}
+
+.tour__body p {
+  color: var(--ink-dim);
+  font-size: 0.88rem;
+  flex: 1;
+}
+
+.tour__go {
+  margin-top: 16px;
+  font-size: 0.74rem;
+  color: var(--ink);
+}
+
+.tour__go i {
+  font-style: normal;
+  display: inline-block;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.tour__card:hover .tour__go i {
+  transform: translateX(5px);
+}
+
+.tour__card:active {
+  border-color: var(--accent-line) !important;
+  box-shadow: 0 0 34px rgba(201, 171, 108, 0.22) !important;
+}
+
+/* ---------- pager (prev / next) ---------- */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.pager__link {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 26px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.pager__link--next {
+  grid-column: 2;
+  text-align: right;
+  align-items: flex-end;
+}
+
+.pager__label {
+  color: var(--ink-faint);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.pager__title {
+  font-weight: 650;
+  font-size: 1.02rem;
+  letter-spacing: -0.01em;
+}
+
+.pager__title i {
+  font-style: normal;
+  color: var(--ink-dim);
+  display: inline-block;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.pager__link--next:hover .pager__title i {
+  transform: translateX(5px);
+}
+
+.pager__link--prev:hover .pager__title i {
+  transform: translateX(-5px);
+}
+
+.pager__link:active {
+  border-color: var(--accent-line) !important;
+}
+
+@media (max-width: 900px) {
+  .page-head {
+    padding-top: 130px;
+  }
+
+  .page-head + .lib {
+    padding-top: 32px;
+  }
+
+  .tour {
+    padding-top: 64px;
+  }
+
+  .tour__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tour__card,
+  .tour__card:nth-child(n + 4) {
+    grid-column: span 1;
+  }
+
+  .tour__card:first-child {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .page-head,
+  .tour {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .tour__grid,
+  .pager {
+    grid-template-columns: 1fr;
+  }
+
+  .tour__card:first-child {
+    grid-column: auto;
+  }
+
+  .tour__art {
+    height: 150px;
+  }
+
+  .pager__link--next {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
 }

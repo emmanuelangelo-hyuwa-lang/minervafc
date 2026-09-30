@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes index.html from the files in pack/.
+"""Writes the site's pages from the files in pack/.
 
 The site itself has no build step: this only exists so that adding a file to
 pack/ does not mean hand-editing forty cards. Run it from the repo root:
@@ -194,47 +194,212 @@ def colour_card(name: str, hexv: str, rgb: str, cmyk: str, use: str) -> str:
           </article>"""
 
 
-def main() -> None:
-    counts = {
-        k: len(list((PACK / "logo/svg" / k).glob("*.svg"))) for k in ("mark", "horizontal", "stacked")
-    }
-    zips = PACK / "zip"
-    everything = zips / "minerva-fc-brand-pack.zip"
-    bundles = [
-        ("minerva-fc-logos-svg.zip", "All logos · SVG"),
-        ("minerva-fc-logos-png.zip", "All logos · PNG"),
-        ("minerva-fc-icons.zip", "All icons"),
-        ("minerva-fc-print-pdf.zip", "Print · PDF"),
+# ---------------------------------------------------------------------------
+# pages
+# ---------------------------------------------------------------------------
+PAGES = [
+    # file, nav label, title, eyebrow, heading, sub
+    ("logo.html", "Logo", "Logo", "01 · Logo",
+     'The <em class="serif">logo</em>',
+     "Three lockups in six colourways. SVG masters for print and signage, transparent PNGs for everything else."),
+    ("icons.html", "Icons", "Icons", "02 · Icons",
+     'Icons, <em class="serif">at every size</em>',
+     "Hand-tuned for small screens. Below 32 px use these, never the full mark. Tiles show each file at actual size, up to 132 px."),
+    ("print.html", "Print", "Print", "03 · Print",
+     'Print, <em class="serif">ready to go</em>',
+     "Download the PDF, or open the live page and print it yourself (Print → Save as PDF) to match your paper."),
+    ("colour.html", "Colour", "Colour", "04 · Colour",
+     'Four colours, <em class="serif">no more</em>',
+     "Black and white carry the identity. Green and gold are for merchandise. Click any value to copy it."),
+    ("type.html", "Type", "Type & usage", "05 · Type",
+     'One typeface, <em class="serif">set wide</em>',
+     "The wordmark is Archivo SemiBold, in capitals, tracked +320. Read the usage notes before anything goes to a printer."),
+]
+
+
+def nav(current: str) -> str:
+    return "".join(
+        f'<a href="{f}"{" aria-current=\"page\"" if f == current else ""}>{label}</a>'
+        for f, label, *_ in PAGES
+    )
+
+
+def directory(current: str, counts: dict, bundles: str) -> str:
+    def item(href, label, count=None, active=False, sub=""):
+        cls = ' class="is-active"' if active else ""
+        b = f"<b>{count}</b>" if count is not None else ""
+        return f'<li><a href="{href}"{cls}><span>{label}</span>{b}</a>{sub}</li>'
+
+    on_logo = current == "logo.html"
+    # on the logo page the children are in-page anchors the scroll spy lights up
+    logo_kids = "<ol>" + "".join(
+        f'<li><a href="logo.html#{k}" data-spy-link="{k}"{" class=\"is-active\"" if on_logo and k == "mark" else ""}>'
+        f"<span>{k}</span><b>{counts[k]}</b></a></li>"
+        for k in ("mark", "horizontal", "stacked")
+    ) + "</ol>"
+    tree = (
+        item("index.html", "overview", active=current == "index.html")
+        + item("logo.html", "01 logo/", active=False, sub=logo_kids)
+        + item("icons.html", "02 icons/", counts["icons"], current == "icons.html")
+        + item("print.html", "03 print/", counts["print"], current == "print.html")
+        + item("colour.html", "04 colour", 4, current == "colour.html")
+        + item("type.html", "05 type &amp; usage", None, current == "type.html")
+    )
+    return f"""
+        <aside class="dir" aria-label="Directory">
+          <details class="dir__box glass-soft" open id="dir">
+            <summary class="dir__summary mono"><span>minerva-fc/</span><i aria-hidden="true">+</i></summary>
+            <ol class="dir__tree mono">{tree}</ol>
+            <div class="dir__bundles">
+              <p class="mono">Bundles</p>
+              <ul>{bundles}</ul>
+            </div>
+          </details>
+        </aside>"""
+
+
+def pager(i: int) -> str:
+    prev = ("index.html", "Overview") if i == 0 else (PAGES[i - 1][0], PAGES[i - 1][2])
+    nxt = PAGES[i + 1] if i + 1 < len(PAGES) else None
+    out = f"""
+            <a href="{prev[0]}" class="pager__link pager__link--prev glass-soft card-spot">
+              <span class="pager__label mono">Previous</span>
+              <span class="pager__title"><i aria-hidden="true">←</i> {prev[1]}</span>
+            </a>"""
+    if nxt:
+        out += f"""
+            <a href="{nxt[0]}" class="pager__link pager__link--next glass-soft card-spot">
+              <span class="pager__label mono">Next</span>
+              <span class="pager__title">{nxt[2]} <i aria-hidden="true">→</i></span>
+            </a>"""
+    return f'<nav class="pager" aria-label="Page navigation">{out}\n          </nav>'
+
+
+def type_block() -> str:
+    notes = "".join(
+        f'<li class="note reveal"><span class="mono">{i + 1:02d}</span><div><h4>{t}</h4><p>{escape(d)}</p></div></li>'
+        for i, (t, d) in enumerate(NOTES)
+    )
+    return f"""
+          <section class="lib__group">
+            <article class="type glass-soft reveal">
+              <p class="type__specimen">MINERVA FC</p>
+              <div class="type__foot">
+                <dl class="type__spec mono">
+                  <div><dt>Family</dt><dd>Archivo</dd></div>
+                  <div><dt>Weight</dt><dd>SemiBold 600</dd></div>
+                  <div><dt>Tracking</dt><dd>+320</dd></div>
+                  <div><dt>Case</dt><dd>Capitals only</dd></div>
+                </dl>
+                <a class="dl" href="https://fonts.google.com/specimen/Archivo" target="_blank" rel="noopener"><i aria-hidden="true">↗</i>Google Fonts · free</a>
+              </div>
+              <p class="type__glyphs" aria-hidden="true">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789</p>
+            </article>
+          </section>
+
+          <section class="lib__group" id="usage">
+            <div class="lib__head">
+              <p class="section__eyebrow mono">Usage</p>
+              <h2 class="lib__title">Before you <em class="serif">print it</em></h2>
+            </div>
+            <ol class="notes">{notes}
+            </ol>
+          </section>"""
+
+
+def overview(counts: dict, zip_all: Path) -> str:
+    cards = [
+        ("logo.html", "01", "Logo", f"Mark, horizontal and stacked lockups in six colourways. {counts['mark'] + counts['horizontal'] + counts['stacked']} files, SVG and PNG.", "pack/logo/svg/mark/minerva-mark-white.svg", "dark"),
+        ("icons.html", "02", "Icons", f"Favicons, touch and app icons, social avatars. {counts['icons']} sizes, 16 to 1080 px.", "pack/icons/app-icon-gold-on-green-1024.png", "dark"),
+        ("print.html", "03", "Print", "Brand guidelines, business cards, stickers and an A3 poster, as PDF or live pages.", "thumbs/print/poster-a3.png", "dark"),
+        ("colour.html", "04", "Colour", "Minerva Black, White, Deep Minerva Green and Antique Gold, in HEX, RGB and CMYK.", None, "swatch"),
+        ("type.html", "05", "Type &amp; usage", "Archivo SemiBold, tracked +320, always capitals. Plus the rules for printing.", None, "type"),
     ]
-    bundle_links = "".join(
+    out = []
+    for href, idx, title, blurb, img, kind in cards:
+        if kind == "swatch":
+            art = '<div class="tour__swatches">' + "".join(f'<i style="--c:{c[1]}"></i>' for c in COLOURS) + "</div>"
+        elif kind == "type":
+            art = '<p class="tour__type">MINERVA FC</p>'
+        else:
+            art = f'<img src="{img}" alt="" loading="lazy" decoding="async" />'
+        out.append(f"""
+          <a class="tour__card glass-soft card-spot reveal" href="{href}">
+            <div class="tour__art tour__art--{kind}">{art}</div>
+            <div class="tour__body">
+              <span class="tour__idx mono">{idx}</span>
+              <h3>{title}</h3>
+              <p>{blurb}</p>
+              <span class="tour__go mono">Open <i aria-hidden="true">→</i></span>
+            </div>
+          </a>""")
+    return f"""
+      <section class="tour">
+        <div class="lib__head">
+          <p class="section__eyebrow mono">Inside the pack</p>
+          <h2 class="lib__title">Five folders, <em class="serif">one identity</em></h2>
+          <p class="section__sub">Pick a folder to preview and download files one by one, or take the lot in a single zip ({size(zip_all)}).</p>
+        </div>
+        <div class="tour__grid">{''.join(out)}
+        </div>
+      </section>"""
+
+
+def main() -> None:
+    counts = {k: len(list((PACK / "logo/svg" / k).glob("*.svg"))) for k in ("mark", "horizontal", "stacked")}
+    counts |= {"icons": len(ICONS), "print": len(PRINT)}
+    zips = PACK / "zip"
+    zip_all = zips / "minerva-fc-brand-pack.zip"
+    bundles = "".join(
         f'<li><a href="{rel(zips / f)}" download><span>{label}</span><b class="mono">{size(zips / f)}</b></a></li>'
-        for f, label in bundles
+        for f, label in [
+            ("minerva-fc-logos-svg.zip", "All logos · SVG"),
+            ("minerva-fc-logos-png.zip", "All logos · PNG"),
+            ("minerva-fc-icons.zip", "All icons"),
+            ("minerva-fc-print-pdf.zip", "Print · PDF"),
+        ]
     )
-    tpl = (ROOT / "scripts/index.template.html").read_text()
-    out = (
-        tpl.replace("{{ZIP_ALL}}", rel(everything))
-        .replace("{{ZIP_ALL_SIZE}}", size(everything))
-        .replace("{{README}}", rel(PACK / "README.md"))
-        .replace("{{COUNT_MARK}}", str(counts["mark"]))
-        .replace("{{COUNT_HORIZONTAL}}", str(counts["horizontal"]))
-        .replace("{{COUNT_STACKED}}", str(counts["stacked"]))
-        .replace("{{COUNT_ICONS}}", str(len(ICONS)))
-        .replace("{{COUNT_PRINT}}", str(len(PRINT)))
-        .replace("{{BUNDLES}}", bundle_links)
-        .replace("{{LOGOS}}", "".join(logo_section(i + 1, *l) for i, l in enumerate(LOCKUPS)))
-        .replace("{{ICONS}}", "".join(icon_card(*i) for i in ICONS))
-        .replace("{{PRINT}}", "".join(print_card(*p) for p in PRINT))
-        .replace("{{COLOURS}}", "".join(colour_card(*c) for c in COLOURS))
-        .replace(
-            "{{NOTES}}",
-            "".join(
-                f'<li class="note reveal"><span class="mono">{i + 1:02d}</span><div><h4>{t}</h4><p>{escape(d)}</p></div></li>'
-                for i, (t, d) in enumerate(NOTES)
-            ),
+    shell = (ROOT / "scripts/shell.html").read_text()
+
+    def page(file, title, nav_current, main_html):
+        html = (
+            shell.replace("{{TITLE}}", title)
+            .replace("{{CANONICAL}}", "" if file == "index.html" else file)
+            .replace("{{NAV}}", nav(nav_current))
+            .replace("{{MAIN}}", main_html)
+            .replace("{{ZIP_ALL}}", rel(zip_all))
+            .replace("{{ZIP_ALL_SIZE}}", size(zip_all))
+            .replace("{{README}}", rel(PACK / "README.md"))
         )
-    )
-    (ROOT / "index.html").write_text(out)
-    print("wrote index.html")
+        (ROOT / file).write_text(html)
+        print("wrote", file)
+
+    hero = (ROOT / "scripts/hero.html").read_text()
+    page("index.html", "Minerva FC · Brand Pack", "", hero + overview(counts, zip_all))
+
+    bodies = {
+        "logo.html": "".join(logo_section(i + 1, *l) for i, l in enumerate(LOCKUPS)),
+        "icons.html": f'<div class="icons">{"".join(icon_card(*i) for i in ICONS)}\n          </div>',
+        "print.html": f'<div class="docs">{"".join(print_card(*p) for p in PRINT)}\n          </div>',
+        "colour.html": f'<div class="swatches">{"".join(colour_card(*c) for c in COLOURS)}\n          </div>',
+        "type.html": type_block(),
+    }
+    for i, (file, _, title, eyebrow, heading, sub) in enumerate(PAGES):
+        main_html = f"""
+      <section class="page-head">
+        <p class="section__eyebrow mono reveal">{eyebrow}</p>
+        <h1 class="page-head__title reveal">{heading}</h1>
+        <p class="section__sub reveal">{sub}</p>
+      </section>
+
+      <div class="lib">{directory(file, counts, bundles)}
+
+        <div class="lib__main">
+          {bodies[file]}
+          {pager(i)}
+        </div>
+      </div>"""
+        page(file, f"{title} · Minerva FC Brand Pack", file, main_html)
 
 
 if __name__ == "__main__":
