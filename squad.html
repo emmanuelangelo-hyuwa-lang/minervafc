@@ -67,44 +67,31 @@
       </section>
       <section class="section section--paper">
         <div class="wrap">
-          <div class="section__head"><h2 class="display section__title">First <em>team</em></h2></div>
-          <div class="squad">
-          <article class="player player--black reveal">
-            <div class="player__top"><span class="player__num player__num--none">EA</span></div>
-            <div class="player__name"><span>Emmanuel</span><b>Angelo-Hyuwa</b><p class="kicker player__role">Founder & Lead</p></div>
-          </article>
-          <article class="player reveal">
-            <div class="player__top"><span class="player__num player__num--none">CR</span><span class="player__tag">M29</span></div>
-            <div class="player__name"><span>Cristian</span><b>Rosca</b></div>
-          </article>
-          <article class="player reveal">
-            <div class="player__top"><span class="player__num player__num--none">CV</span><span class="player__tag">M29</span></div>
-            <div class="player__name"><span>Chukwudaru “Praise”</span><b>Vincent</b></div>
-          </article>
-          <article class="player reveal">
-            <div class="player__top"><span class="player__num player__num--none">XL</span><span class="player__tag">M29</span></div>
-            <div class="player__name"><span>Xuen</span><b>Lin</b></div>
-          </article>
-          <article class="player reveal">
-            <div class="player__top"><span class="player__num player__num--none">RS</span></div>
-            <div class="player__name"><span>Rafael</span><b>Sanchez</b></div>
-          </article>
-          <article class="player reveal">
-            <div class="player__top"><span class="player__num player__num--none">AF</span></div>
-            <div class="player__name"><span>Andrzej</span><b>Firek</b></div>
-          </article>
-          <article class="player reveal">
-            <div class="player__top"><span class="player__num player__num--none">AG</span></div>
-            <div class="player__name"><span>Asta</span><b>Gabriel</b></div>
-          </article>
-          <article class="player reveal">
-            <div class="player__top"><span class="player__num player__num--none">SF</span></div>
-            <div class="player__name"><span>Sofiya</span><b>Fishman</b></div>
-          </article>
-          <article class="player reveal">
-            <div class="player__top"><span class="player__num player__num--none">SK</span></div>
-            <div class="player__name"><span>Stephen</span><b>Kelly</b></div>
-          </article>
+          <div class="section__head">
+            <div>
+              <h2 class="display section__title">First <em>team</em></h2>
+              <p class="section__sub">Player profiles, numbers and positions are on the way with our first kit. Until then, here are the teams so far.</p>
+            </div>
+          </div>
+          <div class="teams">
+          <figure class="teamshot reveal">
+            <button type="button" data-full="media/photos/2026-11-23-cup/minerva3.jpg" data-caption="MATCH Tokyo 5-a-side Cup, LFC International Academy Japan, 23 Nov 2026. Photo: @shiroishi_photo" aria-label="Open photo">
+              <img src="media/thumbs/2026-11-23-cup/minerva3.jpg" alt="MATCH Tokyo 5-a-side Cup" loading="lazy" />
+            </button>
+            <figcaption><span class="kicker">23 Nov 2026</span>MATCH Tokyo 5-a-side Cup</figcaption>
+          </figure>
+          <figure class="teamshot reveal">
+            <button type="button" data-full="media/photos/2026-10-09-tennozu/match-tokyo-2026-10-09-photo-1.jpg" data-caption="Minerva FC v a Cameroonian XI, Tennozu Park, 9 Oct 2026. Photo: Minerva FC" aria-label="Open photo">
+              <img src="media/thumbs/2026-10-09-tennozu/match-tokyo-2026-10-09-photo-1.jpg" alt="Minerva FC v a Cameroonian XI" loading="lazy" />
+            </button>
+            <figcaption><span class="kicker">9 Oct 2026</span>Minerva FC v a Cameroonian XI</figcaption>
+          </figure>
+          <figure class="teamshot reveal">
+            <button type="button" data-full="media/photos/2026-09-18-shinagawa/2026-09-18_minervafc_vs_tokyo_locals.jpg" data-caption="Game one v Tokyo locals, Shinagawa Minami Futo Park, 18 Sep 2026. Photo: Minerva FC" aria-label="Open photo">
+              <img src="media/thumbs/2026-09-18-shinagawa/2026-09-18_minervafc_vs_tokyo_locals.jpg" alt="Game one v Tokyo locals" loading="lazy" />
+            </button>
+            <figcaption><span class="kicker">18 Sep 2026</span>Game one v Tokyo locals</figcaption>
+          </figure>
           <a class="player player--join reveal" href="join.html">
             <div class="player__top"><span class="player__num">+</span></div>
             <div class="player__name"><span>Your name here</span><b>Join the squad</b><p class="kicker player__role" style="color:inherit">Any level · Every Friday</p></div>
@@ -117,7 +104,6 @@
         <div class="wrap">
           <div class="section__head"><h2 class="display section__title">Club &amp; <em>partners</em></h2></div>
           <div class="staff">
-            <article class="staff__card reveal"><p class="kicker">Founder &amp; Lead</p><h3>Emmanuel Angelo-Hyuwa</h3><p>Brought the club back in Tokyo and runs it day to day.</p></article>
             <article class="staff__card reveal"><p class="kicker">Club partner</p><h3>Matthew Chadwell</h3><p>Founder of <a href="https://www.matchtokyo.com" target="_blank" rel="noopener">MATCH Tokyo</a>. Finds us pitches and opponents across the city.</p></article>
             <article class="staff__card reveal"><p class="kicker">Photography</p><h3>Molly Shiroishi</h3><p>Shot our Yoyogi Park matchday. <a href="https://www.instagram.com/mshiroishi/" target="_blank" rel="noopener">@mshiroishi</a></p></article>
           </div>
@@ -177,6 +163,18 @@
         <p><a href="https://www.hyuwa.dev/" target="_blank" rel="noopener">Site by hyuwa.dev</a></p>
       </div>
     </footer>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+      <div class="lightbox__bar">
+        <p data-caption></p>
+        <button class="lightbox__close" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="lightbox__stage">
+        <img alt="" />
+        <button class="lightbox__nav lightbox__nav--prev" type="button" data-prev aria-label="Previous photo">←</button>
+        <button class="lightbox__nav lightbox__nav--next" type="button" data-next aria-label="Next photo">→</button>
+      </div>
+      <p class="lightbox__count" data-count></p>
+    </div>
     <script type="speculationrules">
       { "prerender": [{ "where": { "selector_matches": ".mainnav a, .card, .crest" }, "eagerness": "moderate" }] }
     </script>

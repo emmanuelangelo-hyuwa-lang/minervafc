@@ -115,7 +115,10 @@ MATCHES = [
     },
 ]
 
-# the squad. Add "num", "pos" or "photo" (a path under media/) as they come in.
+# The squad stays off the site until SHOW_NAMES is True. Add "num", "pos" or
+# "photo" (a path under media/) to a player as they come in.
+SHOW_NAMES = False
+
 SQUAD = [
     {"first": "Emmanuel", "last": "Angelo-Hyuwa", "role": "Founder & Lead"},
     {"first": "Cristian", "last": "Rosca", "tag": "M29"},
@@ -125,10 +128,10 @@ SQUAD = [
     {"first": "Andrzej", "last": "Firek"},
     {"first": "Asta", "last": "Gabriel"},
     {"first": "Sofiya", "last": "Fishman"},
-    {"first": "Stephen", "last": "Kelly"},
+    {"first": "Stephen", "last": "Kelly", "role": "Co-Lead"},
 ]
 
-QUOTE = ("Let's get serious. By next semester, let's join a league.", "Andrew, Minerva FC")
+QUOTE = ("Let's get serious. By next semester, let's join a league.", "A Minerva FC player")
 
 
 def photo(slug, name, base="", size="photos"):
@@ -184,12 +187,11 @@ NEWS = [
         "dek": "Ten Minervans, an 11-a-side game against a team of Cameroonian players, and the moment the club clicked.",
         "image": ("2026-10-09-tennozu", "match-tokyo-2026-10-09-photo-1"),
         "body": [
-            "On Friday 9 October we played 11-a-side at Tennozu Park against a team of Cameroonian players and Tokyo residents. Founder Emmanuel Angelo-Hyuwa on the game that showed him where the club could go:",
+            "On Friday 9 October we played 11-a-side at Tennozu Park against a team of Cameroonian players and Tokyo residents. Our founder on the game that showed where the club could go:",
             "“About 10 of us showed up, just enough for a full outfield team, and honestly I wasn't expecting much. We're not pros, and we'd barely played together.",
             "But a few minutes in, something clicked. It wasn't perfect football, but there was real teamwork, almost like a spark. It hit me that at Minerva we rarely get to work together as one unit like that. For 90 minutes we weren't classmates juggling assignments, we were just a team.",
             "After the game, one of our players sent a message to the group chat that stuck with me. It wasn't about the score, it was about what we could become if we kept showing up. That's when I could actually see the future of the club: not just Friday games, but Minervans working toward something together and making memories along the way.”",
             "QUOTE",
-            "Minervans in the team photo, left to right: Rafael Sanchez, Andrzej Firek, Emmanuel Angelo-Hyuwa, Asta Gabriel, Cristian Rosca, Sofiya Fishman, Chukwudaru Praise Vincent and Stephen Kelly.",
         ],
         "gallery": "2026-10-09-tennozu",
     },
@@ -585,25 +587,7 @@ def home():
         </div>
       </section>
 
-      <section class="section section--paper">
-        <div class="wrap">
-          <div class="rail" data-rail>
-            <div class="section__head">
-              <div>
-                <h2 class="display section__title">The <em>squad</em></h2>
-                <p class="section__sub">Minervans from all over the world. Squad numbers arrive with our first kit.</p>
-              </div>
-              <div style="display:flex;gap:18px;align-items:center">
-                <a class="link-arrow" href="squad.html">Full squad <i>→</i></a>
-                <div class="rail__btns"><button type="button" data-prev aria-label="Scroll back">←</button><button type="button" data-next aria-label="Scroll on">→</button></div>
-              </div>
-            </div>
-            <div class="rail__track">{''.join(player_card(p) for p in SQUAD)}{join_card()}
-            </div>
-          </div>
-        </div>
-      </section>
-
+{squad_home()}
       <section class="section section--green">
         <div class="wrap split">
           <div>
@@ -646,6 +630,43 @@ def home():
     page("index.html", "Minerva FC · One university. Many cities. One club.",
          "Minerva FC is Minerva University's football club. Every level, every Friday, against the locals wherever we land. Now playing in Tokyo.",
          "index.html", body, extra=lightbox())
+
+
+def squad_home():
+    if SHOW_NAMES:
+        return f"""
+      <section class="section section--paper">
+        <div class="wrap">
+          <div class="rail" data-rail>
+            <div class="section__head">
+              <div>
+                <h2 class="display section__title">The <em>squad</em></h2>
+                <p class="section__sub">Minervans from all over the world. Squad numbers arrive with our first kit.</p>
+              </div>
+              <div style="display:flex;gap:18px;align-items:center">
+                <a class="link-arrow" href="squad.html">Full squad <i>→</i></a>
+                <div class="rail__btns"><button type="button" data-prev aria-label="Scroll back">←</button><button type="button" data-next aria-label="Scroll on">→</button></div>
+              </div>
+            </div>
+            <div class="rail__track">{''.join(player_card(p) for p in SQUAD)}{join_card()}
+            </div>
+          </div>
+        </div>
+      </section>
+"""
+    return f"""
+      <section class="section section--paper">
+        <div class="wrap split">
+          <div class="split__media reveal"><img src="{photo('2026-11-23-cup', 'minerva3')}" alt="Minerva FC in yellow bibs at the MATCH Tokyo Cup" /></div>
+          <div class="reveal">
+            <p class="kicker" style="color:var(--green)">The squad</p>
+            <h2 class="display section__title" style="margin:12px 0 18px">Minervans from <em>everywhere</em></h2>
+            <p>Every class, every level, guys and girls, from all over the world. The full squad, with numbers and positions, arrives with our first kit.</p>
+            <a class="btn btn--black" href="squad.html">Meet the squad <i>→</i></a>
+          </div>
+        </div>
+      </section>
+"""
 
 
 def pagehead(kicker, title, sub, img=None, base="", cls=""):
@@ -759,13 +780,43 @@ def matches_page():
     page("matches.html", "Matches · Minerva FC", "Minerva FC fixtures and results in Tokyo.", "matches.html", body)
 
 
+def squad_grid():
+    if SHOW_NAMES:
+        return f'<div class="squad">{"".join(player_card(p) for p in SQUAD)}{join_card()}\n          </div>'
+    teams = [("2026-11-23-cup", "minerva3"), ("2026-10-09-tennozu", "match-tokyo-2026-10-09-photo-1"), ("2026-09-18-shinagawa", "2026-09-18_minervafc_vs_tokyo_locals")]
+    cards = "".join(
+        f"""
+          <figure class="teamshot reveal">
+            <button type="button" data-full="{photo(s, n)}" data-caption="{escape(SETS[s]['title'] + ', ' + SETS[s]['place'] + ', ' + SETS[s]['date'] + '. ' + SETS[s]['credit_text'])}" aria-label="Open photo">
+              <img src="{photo(s, n, '', 'thumbs')}" alt="{escape(SETS[s]['title'])}" loading="lazy" />
+            </button>
+            <figcaption><span class="kicker">{SETS[s]['date']}</span>{SETS[s]['title']}</figcaption>
+          </figure>"""
+        for s, n in teams
+    )
+    return f'<div class="teams">{cards}{join_card()}\n          </div>'
+
+
+def leads():
+    if not SHOW_NAMES:
+        return ""
+    return "".join(
+        f'<article class="staff__card reveal"><p class="kicker">{p["role"]}</p><h3>{escape(p["first"] + " " + p["last"])}</h3></article>'
+        for p in SQUAD if p.get("role")
+    )
+
+
 def squad_page():
     body = pagehead("Tokyo 2026", "Squad", "The Minervans who've played for the club in Tokyo. Squad numbers arrive with our first kit.", ("2026-11-23-cup", "minerva3")) + f"""
       <section class="section section--paper">
         <div class="wrap">
-          <div class="section__head"><h2 class="display section__title">First <em>team</em></h2></div>
-          <div class="squad">{''.join(player_card(p) for p in SQUAD)}{join_card()}
+          <div class="section__head">
+            <div>
+              <h2 class="display section__title">First <em>team</em></h2>
+              {'' if SHOW_NAMES else '<p class="section__sub">Player profiles, numbers and positions are on the way with our first kit. Until then, here are the teams so far.</p>'}
+            </div>
           </div>
+          {squad_grid()}
         </div>
       </section>
 
@@ -773,14 +824,13 @@ def squad_page():
         <div class="wrap">
           <div class="section__head"><h2 class="display section__title">Club &amp; <em>partners</em></h2></div>
           <div class="staff">
-            <article class="staff__card reveal"><p class="kicker">Founder &amp; Lead</p><h3>Emmanuel Angelo-Hyuwa</h3><p>Brought the club back in Tokyo and runs it day to day.</p></article>
-            <article class="staff__card reveal"><p class="kicker">Club partner</p><h3>Matthew Chadwell</h3><p>Founder of <a href="{LINKS['matchtokyo']}" target="_blank" rel="noopener">MATCH Tokyo</a>. Finds us pitches and opponents across the city.</p></article>
+{leads()}            <article class="staff__card reveal"><p class="kicker">Club partner</p><h3>Matthew Chadwell</h3><p>Founder of <a href="{LINKS['matchtokyo']}" target="_blank" rel="noopener">MATCH Tokyo</a>. Finds us pitches and opponents across the city.</p></article>
             <article class="staff__card reveal"><p class="kicker">Photography</p><h3>Molly Shiroishi</h3><p>Shot our Yoyogi Park matchday. <a href="https://www.instagram.com/mshiroishi/" target="_blank" rel="noopener">@mshiroishi</a></p></article>
           </div>
         </div>
       </section>
 {join_band()}"""
-    page("squad.html", "Squad · Minerva FC", "The Minerva FC squad in Tokyo.", "squad.html", body)
+    page("squad.html", "Squad · Minerva FC", "The Minerva FC squad in Tokyo.", "squad.html", body, extra=lightbox())
 
 
 def gallery_page():
