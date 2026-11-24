@@ -22,7 +22,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Archivo:wdth,wght@112,600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/brand.css" />
     <link rel="icon" type="image/png" sizes="32x32" href="pack/icons/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="64x64" href="pack/icons/favicon-64.png" />
     <link rel="apple-touch-icon" href="pack/icons/apple-touch-icon-180.png" />
@@ -36,6 +36,7 @@
         <span class="serif">Minerva FC</span>
       </a>
       <nav class="nav__links" id="nav-links" aria-label="Pages">{{NAV}}</nav>
+      <a href="../" class="nav__home mono">← Club site</a>
       <a href="{{ZIP_ALL}}" download class="btn btn--small btn--primary">Download all</a>
       <button class="nav__burger" id="nav-burger" aria-label="Menu" aria-expanded="false">
         <i></i><i></i>
@@ -52,7 +53,7 @@
         <nav class="footer__links mono" aria-label="More">
           <a href="{{README}}" download>README.md</a>
           <a href="{{ZIP_ALL}}" download>Everything (.zip)</a>
-          <a href="https://www.hyuwa.dev/" target="_blank" rel="noopener">Site by hyuwa.dev</a>
+          <a href="../">← Minerva FC home</a>
         </nav>
       </div>
     </footer>
@@ -78,6 +79,6 @@
     <script type="speculationrules">
       { "prerender": [{ "where": { "selector_matches": ".nav__links a, .pager__link, .tour__card, .dir__tree a, .nav__logo" }, "eagerness": "moderate" }] }
     </script>
-    <script src="js/main.js" defer></script>
+    <script src="js/brand.js" defer></script>
   </body>
 </html>

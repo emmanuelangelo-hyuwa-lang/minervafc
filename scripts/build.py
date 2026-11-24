@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the site's pages from the files in pack/.
+"""Writes the brand pack pages (brand/*.html) from the files in pack/.
 
 The site itself has no build step: this only exists so that adding a file to
 pack/ does not mean hand-editing forty cards. Run it from the repo root:
@@ -364,14 +364,19 @@ def main() -> None:
     def page(file, title, nav_current, main_html):
         html = (
             shell.replace("{{TITLE}}", title)
-            .replace("{{CANONICAL}}", "" if file == "index.html" else file)
+            .replace("{{CANONICAL}}", "brand/" + ("" if file == "index.html" else file))
             .replace("{{NAV}}", nav(nav_current))
             .replace("{{MAIN}}", main_html)
             .replace("{{ZIP_ALL}}", rel(zip_all))
             .replace("{{ZIP_ALL_SIZE}}", size(zip_all))
             .replace("{{README}}", rel(PACK / "README.md"))
         )
-        (ROOT / file).write_text(html)
+        # pages live in brand/, while pack/, thumbs/, css/ and js/ stay at the root
+        for attr in ("src", "href", "data-view"):
+            for folder in ("pack/", "thumbs/", "css/", "js/", "media/"):
+                html = html.replace(f'{attr}="{folder}', f'{attr}="../{folder}')
+        (ROOT / "brand").mkdir(exist_ok=True)
+        (ROOT / "brand" / file).write_text(html)
         print("wrote", file)
 
     hero = (ROOT / "scripts/hero.html").read_text()

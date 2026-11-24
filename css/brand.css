@@ -2003,3 +2003,22 @@ body.loaded .hero__line-inner {
     animation: none;
   }
 }
+
+/* back to the club site, from inside the brand pack */
+.nav__home {
+  color: var(--ink-faint);
+  font-size: 0.72rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+
+.nav__home:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .nav__home {
+    display: none;
+  }
+}
