@@ -2,7 +2,7 @@
 
 The club site for Minerva FC, Minerva University's football club: news, matches, squad, gallery, club story and how to join. Lives at **[minervafc.hyuwa.dev](https://minervafc.hyuwa.dev)**. The brand pack (logos, icons, print files) is a small section at [/brand/](https://minervafc.hyuwa.dev/brand/).
 
-Plain HTML, one stylesheet and one vanilla JS file per section. No framework.
+Prebuilt HTML, local fonts and vanilla JavaScript. The club and brand library share a masthead, search and footer.
 
 ## Running locally
 
@@ -13,7 +13,7 @@ python3 -m http.server 8000
 
 ## Editing content
 
-All the club's words live at the top of `scripts/site.py`: `MATCHES`, `NEWS`, `SQUAD`, `LINKS`. Change them, then rebuild:
+Edit matches, reports and squad data in `scripts/site.py`. Shared external links and navigation live in `scripts/layout.py`. Rebuild from the repository root:
 
 ```bash
 python3 scripts/site.py     # club pages: index, news/, matches, squad, gallery, club, join
@@ -29,7 +29,8 @@ python3 scripts/build.py    # brand pack pages in brand/
 index.html, news.html, matches.html, squad.html, gallery.html, club.html, join.html
 news/*.html             # match reports
 css/site.css            # club site styles
-js/site.js              # menu, hero sound, gallery filter, lightbox
+js/site.js              # navigation, search, film selection, filters and photo viewer
+js/search-index.json    # built from the club content by scripts/site.py
 media/photos, thumbs    # web-sized photos (metadata stripped)
 media/video             # matchday clips + poster frames
 brand/                  # brand pack pages (css/brand.css, js/brand.js)

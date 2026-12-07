@@ -1,0 +1,104 @@
+[
+  {
+    "title": "News",
+    "type": "Club",
+    "url": "news.html",
+    "terms": ""
+  },
+  {
+    "title": "Match centre",
+    "type": "Club",
+    "url": "matches.html",
+    "terms": ""
+  },
+  {
+    "title": "Squad",
+    "type": "Club",
+    "url": "squad.html",
+    "terms": ""
+  },
+  {
+    "title": "Gallery",
+    "type": "Club",
+    "url": "gallery.html",
+    "terms": ""
+  },
+  {
+    "title": "The club",
+    "type": "Club",
+    "url": "club.html",
+    "terms": ""
+  },
+  {
+    "title": "Join the club",
+    "type": "Club",
+    "url": "join.html",
+    "terms": ""
+  },
+  {
+    "title": "Brand library",
+    "type": "Club",
+    "url": "brand/",
+    "terms": ""
+  },
+  {
+    "title": "Minerva FC beat Temple University Japan at the MATCH Tokyo Cup",
+    "type": "Match report",
+    "url": "news/5-a-side-cup-win-over-tuj.html",
+    "terms": "Seven Minervans, a holiday Monday, and a win over TUJ in a 5-a-side tournament with teams from across Tokyo."
+  },
+  {
+    "title": "Matchday at Yoyogi Park",
+    "type": "Match report",
+    "url": "news/matchday-at-yoyogi-park.html",
+    "terms": "Game three took us to one of Tokyo's best-known parks, a short walk from Shibuya."
+  },
+  {
+    "title": "For 90 minutes, we were just a team",
+    "type": "Match report",
+    "url": "news/the-cameroon-game.html",
+    "terms": "Ten Minervans, an 11-a-side game against a team of Cameroonian players, and the moment the club clicked."
+  },
+  {
+    "title": "Minerva FC is now an official Student Initiative",
+    "type": "Club news",
+    "url": "news/official-student-initiative.html",
+    "terms": "The club is live on the Minerva Community Portal, with a page anyone can follow."
+  },
+  {
+    "title": "Game one: Minerva FC v Tokyo locals",
+    "type": "Match report",
+    "url": "news/game-one-v-tokyo-locals.html",
+    "terms": "Eight Minervans, a pitch by the shipping containers, and the start of a partnership with MATCH Tokyo."
+  },
+  {
+    "title": "MATCH Tokyo 5-a-side Cup",
+    "type": "Photo album",
+    "url": "gallery.html#2026-11-23-cup",
+    "terms": "23 Nov 2026 LFC International Academy Japan"
+  },
+  {
+    "title": "Matchday at Yoyogi Park",
+    "type": "Photo album",
+    "url": "gallery.html#2026-10-23-yoyogi",
+    "terms": "23 Oct 2026 Yoyogi Park"
+  },
+  {
+    "title": "Minerva FC v a Cameroonian XI",
+    "type": "Photo album",
+    "url": "gallery.html#2026-10-09-tennozu",
+    "terms": "9 Oct 2026 Tennozu Park"
+  },
+  {
+    "title": "Game one v Tokyo locals",
+    "type": "Photo album",
+    "url": "gallery.html#2026-09-18-shinagawa",
+    "terms": "18 Sep 2026 Shinagawa Minami Futo Park"
+  },
+  {
+    "title": "Film room",
+    "type": "Video",
+    "url": "gallery.html#video",
+    "terms": "chant warmup huddle cup highlights"
+  }
+]

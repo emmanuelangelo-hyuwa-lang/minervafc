@@ -6,9 +6,6 @@
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => [...document.querySelectorAll(sel)];
 
-  requestAnimationFrame(() => document.body.classList.add("loaded"));
-  $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
-
   /* ============================================================
      TOAST
      ============================================================ */
@@ -22,70 +19,8 @@
     toastTimer = setTimeout(() => toast.classList.remove("toast--on"), 2200);
   }
 
-  /* ============================================================
-     NAV · scrolled state, mobile menu, sliding pill
-     ============================================================ */
-  const nav = $("#nav");
-  const burger = $("#nav-burger");
-  const navLinks = $("#nav-links");
-
-  const closeMenu = () => {
-    nav?.classList.remove("nav--open");
-    burger?.setAttribute("aria-expanded", "false");
-  };
-
-  burger?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    const open = nav.classList.toggle("nav--open");
-    burger.setAttribute("aria-expanded", String(open));
-  });
-
-  document.addEventListener("click", (e) => {
-    if (nav?.classList.contains("nav--open") && !nav.contains(e.target)) closeMenu();
-  });
-
-  navLinks?.addEventListener("click", (e) => {
-    if (e.target.closest("a")) closeMenu();
-  });
-
-  let moveIndicator = () => {};
-  if (navLinks) {
-    const indicator = document.createElement("span");
-    indicator.className = "nav__indicator";
-    indicator.setAttribute("aria-hidden", "true");
-    navLinks.prepend(indicator);
-
-    const wide = () => window.matchMedia("(min-width: 761px)").matches;
-    const current = () => navLinks.querySelector('a[aria-current="page"]');
-
-    moveIndicator = (link = current()) => {
-      if (!wide()) return;
-      if (!link) return indicator.classList.remove("nav__indicator--on");
-      indicator.style.width = `${link.offsetWidth}px`;
-      indicator.style.transform = `translateX(${link.offsetLeft}px)`;
-      indicator.classList.add("nav__indicator--on");
-    };
-
-    navLinks.querySelectorAll("a").forEach((a) => {
-      a.addEventListener("pointerenter", () => moveIndicator(a));
-      a.addEventListener("focus", () => moveIndicator(a));
-    });
-    navLinks.addEventListener("pointerleave", () => moveIndicator());
-    navLinks.addEventListener("pointerdown", () => navLinks.classList.add("nav__links--pressed"));
-    ["pointerup", "pointercancel", "pointerleave"].forEach((ev) =>
-      navLinks.addEventListener(ev, () => navLinks.classList.remove("nav__links--pressed"))
-    );
-    window.addEventListener("resize", () => moveIndicator());
-    // fonts change link widths, so place it once type has settled
-    document.fonts?.ready.then(() => requestAnimationFrame(() => moveIndicator()));
-  }
-
-  /* ============================================================
-     SCROLL · nav state + back to top
-     ============================================================ */
   const toTop = $("#to-top");
   const onScroll = () => {
-    nav?.classList.toggle("nav--scrolled", scrollY > 40);
     toTop?.classList.toggle("to-top--show", scrollY > innerHeight * 0.8);
   };
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -133,56 +68,6 @@
     if (small.matches && e.target.closest(".dir__tree a")) dir.open = false;
   });
 
-  /* ============================================================
-     MARQUEE · duplicate track for a seamless loop
-     ============================================================ */
-  $$("[data-marquee]").forEach((t) => (t.innerHTML += t.innerHTML));
-
-  /* ============================================================
-     REVEALS
-     ============================================================ */
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      let i = 0;
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        el.style.transitionDelay = `${Math.min(i++ * 45, 180)}ms`;
-        el.classList.add("in");
-        el.addEventListener("transitionend", () => (el.style.transitionDelay = ""), { once: true });
-        revealObserver.unobserve(el);
-      });
-    },
-    { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
-  );
-  $$(".reveal").forEach((el) => revealObserver.observe(el));
-
-  /* ============================================================
-     CARD SPOTLIGHT + CREST TILT
-     ============================================================ */
-  $$(".card-spot").forEach((card) => {
-    card.addEventListener("pointermove", (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--my", `${e.clientY - r.top}px`);
-    });
-  });
-
-  if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
-    $$("[data-tilt]").forEach((el) => {
-      el.addEventListener("pointermove", (e) => {
-        const r = el.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        el.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
-      });
-      el.addEventListener("pointerleave", () => (el.style.transform = ""));
-    });
-  }
-
-  /* ============================================================
-     COPY · colour values
-     ============================================================ */
   async function copy(text) {
     try {
       await navigator.clipboard.writeText(text);

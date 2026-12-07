@@ -1,298 +1,70 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Minerva FC · One university. Many cities. One club.</title>
-    <meta name="description" content="Minerva FC is Minerva University&#x27;s football club. Every level, every Friday, against the locals wherever we land. Now playing in Tokyo." />
-    <meta property="og:title" content="Minerva FC · One university. Many cities. One club." />
-    <meta property="og:description" content="Minerva FC is Minerva University&#x27;s football club. Every level, every Friday, against the locals wherever we land. Now playing in Tokyo." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://minervafc.hyuwa.dev/" />
-    <meta property="og:image" content="https://minervafc.hyuwa.dev/media/photos/2026-11-23-cup/minerva3.jpg" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0a0a0a" />
-    <link rel="canonical" href="https://minervafc.hyuwa.dev/" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/site.css" />
-    <link rel="icon" type="image/png" sizes="32x32" href="pack/icons/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="64x64" href="pack/icons/favicon-64.png" />
-    <link rel="apple-touch-icon" href="pack/icons/apple-touch-icon-180.png" />
-  </head>
-  <body>
-    <div class="utility">
-      <div class="wrap">
-        <nav aria-label="Elsewhere">
-          <a href="index.html" aria-current="true">Club</a>
-          <a href="https://www.instagram.com/_minervafc/" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://t.me/+DzLqBHH04WA5MmZk" target="_blank" rel="noopener">Telegram</a>
-          <a href="https://community.minerva.edu/ventures/114045" target="_blank" rel="noopener">Community Portal</a>
-          <a href="brand/">Brand pack</a>
-        </nav>
-        <p class="utility__where">Now playing in <b>Tokyo</b></p>
-      </div>
-    </div>
-
-    <header class="header">
-      <div class="wrap">
-        <a class="crest" href="index.html" aria-label="Minerva FC home">
-          <img src="pack/logo/svg/mark/minerva-mark-white.svg" alt="" width="39" height="46" />
-          <span class="wordmark">Minerva FC</span>
-        </a>
-        <nav class="mainnav" aria-label="Main"><a href="news.html">News</a><a href="matches.html">Matches</a><a href="squad.html">Squad</a><a href="gallery.html">Gallery</a><a href="club.html">Club</a></nav>
-        <a class="btn btn--gold btn--sm header__cta" href="join.html">Join the squad</a>
-        <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
-      </div>
-    </header>
-
-    <nav class="drawer" id="drawer" aria-label="Menu">
-      <a class="drawer__big" href="news.html">News</a><a class="drawer__big" href="matches.html">Matches</a><a class="drawer__big" href="squad.html">Squad</a><a class="drawer__big" href="gallery.html">Gallery</a><a class="drawer__big" href="club.html">Club</a><a class="drawer__big" href="join.html">Join</a>
-      <div class="drawer__links">
-        <a href="https://www.instagram.com/_minervafc/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://t.me/+DzLqBHH04WA5MmZk" target="_blank" rel="noopener">Telegram</a>
-        <a href="https://community.minerva.edu/ventures/114045" target="_blank" rel="noopener">Community Portal</a>
-        <a href="brand/">Brand pack</a>
-      </div>
-    </nav>
-
-    <main>
-      <section class="hero">
-        <div class="hero__media">
-          <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="media/video/chant.jpg">
-            <source src="media/video/chant.mp4" type="video/mp4" />
-          </video>
-        </div>
-        <div class="wrap">
-          <p class="kicker hero__kicker">Minerva University · Tokyo</p>
-          <h1 class="display">One university. Many cities. One club.</h1>
-          <p>Minerva FC is Minerva's football club. Every level, every Friday, against the locals wherever we land.</p>
-          <div class="hero__cta">
-            <a class="btn btn--gold" href="join.html">Join the squad <i>→</i></a>
-            <a class="btn btn--line" href="news/5-a-side-cup-win-over-tuj.html">Latest: we beat TUJ</a>
-          </div>
-        </div>
-        <button class="sound" id="sound" type="button" aria-pressed="false"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m23 9-6 6M17 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span class="label">Hear the huddle</span></button>
-      </section>
-
-      <section class="strip" aria-label="Matchday">
-        <div class="wrap">
-          <div class="strip__cell">
-            <p class="kicker strip__label">Last result · MATCH Tokyo 5-a-side Cup</p>
-            <div class="fixture">
-              <div class="fixture__team"><img src="pack/logo/svg/mark/minerva-mark-white.svg" alt="" />Minerva FC</div>
-              <span class="result result--w">WIN</span>
-              <div class="fixture__team">Temple University Japan<span class="badge-text">TUJ</span></div>
-            </div>
-            <p class="strip__meta">Mon 23 Nov · LFC International Academy Japan, Tokyo</p>
-          </div>
-          <div class="strip__cell">
-            <p class="kicker strip__label">Next up</p>
-            <p class="strip__next">Next game drops in the Telegram</p>
-            <a class="link-arrow" href="https://t.me/+DzLqBHH04WA5MmZk" target="_blank" rel="noopener" style="color:var(--gold)">Get the dates <i>→</i></a>
-          </div>
-          <div class="strip__cell">
-            <p class="kicker strip__label">Tokyo 2026 so far</p>
-            <div class="stats">
-              <div class="stat"><b>4</b><span>Games<br />played</span></div>
-              <div class="stat"><b>55+</b><span>Players across<br />our games</span></div>
-              <div class="stat"><b>1</b><span>Partner,<br />MATCH Tokyo</span></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="wrap">
-          <div class="section__head">
-            <h2 class="display section__title">Latest <em>news</em></h2>
-            <a class="link-arrow" href="news.html">All news <i>→</i></a>
-          </div>
-          <div class="news news--feature">
-          <a class="card reveal" href="news/5-a-side-cup-win-over-tuj.html">
-            <div class="card__media"><img src="media/photos/2026-11-23-cup/minerva3.jpg" alt="" loading="lazy" decoding="async" /><span class="card__tag">Match report</span></div>
-            <div class="card__body">
-              <span class="card__date">23 Nov 2026</span>
-              <h3>Minerva FC beat Temple University Japan at the MATCH Tokyo Cup</h3>
-              <p>Seven Minervans, a holiday Monday, and a win over TUJ in a 5-a-side tournament with teams from across Tokyo.</p>
-            </div>
-          </a>
-          <a class="card reveal" href="news/matchday-at-yoyogi-park.html">
-            <div class="card__media"><img src="media/thumbs/2026-10-23-yoyogi/dsc03214.jpg" alt="" loading="lazy" decoding="async" /><span class="card__tag">Match report</span></div>
-            <div class="card__body">
-              <span class="card__date">23 Oct 2026</span>
-              <h3>Matchday at Yoyogi Park</h3>
-              <p>Game three took us to one of Tokyo's best-known parks, a short walk from Shibuya.</p>
-            </div>
-          </a>
-          <a class="card reveal" href="news/the-cameroon-game.html">
-            <div class="card__media"><img src="media/thumbs/2026-10-09-tennozu/match-tokyo-2026-10-09-photo-1.jpg" alt="" loading="lazy" decoding="async" /><span class="card__tag">Match report</span></div>
-            <div class="card__body">
-              <span class="card__date">9 Oct 2026</span>
-              <h3>For 90 minutes, we were just a team</h3>
-              <p>Ten Minervans, an 11-a-side game against a team of Cameroonian players, and the moment the club clicked.</p>
-            </div>
-          </a>
-          <a class="card reveal" href="news/official-student-initiative.html">
-            <div class="card__media"><div class="card__art"><img src="pack/logo/svg/mark/minerva-mark-gold.svg" alt="" /></div><span class="card__tag card__tag--green">Club news</span></div>
-            <div class="card__body">
-              <span class="card__date">1 Oct 2026</span>
-              <h3>Minerva FC is now an official Student Initiative</h3>
-              <p>The club is live on the Minerva Community Portal, with a page anyone can follow.</p>
-            </div>
-          </a>
-          <a class="card reveal" href="news/game-one-v-tokyo-locals.html">
-            <div class="card__media"><img src="media/thumbs/2026-09-18-shinagawa/2026-09-18_minervafc_vs_tokyo_locals.jpg" alt="" loading="lazy" decoding="async" /><span class="card__tag">Match report</span></div>
-            <div class="card__body">
-              <span class="card__date">18 Sep 2026</span>
-              <h3>Game one: Minerva FC v Tokyo locals</h3>
-              <p>Eight Minervans, a pitch by the shipping containers, and the start of a partnership with MATCH Tokyo.</p>
-            </div>
-          </a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section--black">
-        <div class="wrap">
-          <div class="section__head">
-            <div>
-              <h2 class="display section__title">Inside the <em>huddle</em></h2>
-              <p class="section__sub">Matchday at the MATCH Tokyo Cup, 23 November. Turn the sound up for the chant.</p>
-            </div>
-            <a class="link-arrow" href="gallery.html#video">All video <i>→</i></a>
-          </div>
-          <div class="reel">
-            <div class="clip"><video controls playsinline preload="none" poster="media/video/chant.jpg"><source src="media/video/chant.mp4" type="video/mp4" /></video><span class="kicker clip__label">The chant</span></div>
-            <div class="reel__side">
-              <div class="clip"><video controls playsinline preload="none" poster="media/video/warmup.jpg"><source src="media/video/warmup.mp4" type="video/mp4" /></video><span class="kicker clip__label">Before kick-off</span></div>
-              <div class="clip"><video controls playsinline preload="none" poster="media/video/match.jpg"><source src="media/video/match.mp4" type="video/mp4" /></video><span class="kicker clip__label">In play</span></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
-      <section class="section section--paper">
-        <div class="wrap split">
-          <div class="split__media reveal"><img src="media/photos/2026-11-23-cup/minerva3.jpg" alt="Minerva FC in yellow bibs at the MATCH Tokyo Cup" /></div>
-          <div class="reveal">
-            <p class="kicker" style="color:var(--green)">The squad</p>
-            <h2 class="display section__title" style="margin:12px 0 18px">Minervans from <em>everywhere</em></h2>
-            <p>Every class, every level, guys and girls, from all over the world. The full squad, with numbers and positions, arrives with our first kit.</p>
-            <a class="btn btn--black" href="squad.html">Meet the squad <i>→</i></a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section--green">
-        <div class="wrap split">
-          <div>
-            <p class="kicker" style="color:var(--gold)">The club</p>
-            <blockquote class="bigquote reveal">Let's get serious. By next semester, let's join a league.</blockquote>
-            <cite class="kicker">A Minerva FC player</cite>
-          </div>
-          <div class="reveal">
-            <p>Minerva FC started in Buenos Aires, where M27s and M29s played together. In Tokyo it became an official Student Initiative, and now plays every week against local players through our partners at MATCH Tokyo.</p>
-            <p>It's open to every Minervan, whatever your level, and it goes wherever Minerva goes.</p>
-            <a class="btn btn--white" href="club.html">Our story <i>→</i></a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section--black">
-        <div class="wrap">
-          <div class="section__head">
-            <h2 class="display section__title">Gallery</h2>
-            <a class="link-arrow" href="gallery.html">All photos <i>→</i></a>
-          </div>
-          <div class="mosaic"><a href="media/photos/2026-11-23-cup/minerva6.jpg" data-full="media/photos/2026-11-23-cup/minerva6.jpg" data-caption="MATCH Tokyo 5-a-side Cup, 23 Nov 2026. Photo: @shiroishi_photo"><img src="media/thumbs/2026-11-23-cup/minerva6.jpg" alt="MATCH Tokyo 5-a-side Cup" loading="lazy" /></a><a href="media/photos/2026-10-23-yoyogi/dsc03175.jpg" data-full="media/photos/2026-10-23-yoyogi/dsc03175.jpg" data-caption="Matchday at Yoyogi Park, 23 Oct 2026. Photo: Molly Shiroishi (@mshiroishi)"><img src="media/thumbs/2026-10-23-yoyogi/dsc03175.jpg" alt="Matchday at Yoyogi Park" loading="lazy" /></a><a href="media/photos/2026-11-23-cup/minerva7.jpg" data-full="media/photos/2026-11-23-cup/minerva7.jpg" data-caption="MATCH Tokyo 5-a-side Cup, 23 Nov 2026. Photo: @shiroishi_photo"><img src="media/thumbs/2026-11-23-cup/minerva7.jpg" alt="MATCH Tokyo 5-a-side Cup" loading="lazy" /></a><a href="media/photos/2026-10-23-yoyogi/dsc03169.jpg" data-full="media/photos/2026-10-23-yoyogi/dsc03169.jpg" data-caption="Matchday at Yoyogi Park, 23 Oct 2026. Photo: Molly Shiroishi (@mshiroishi)"><img src="media/thumbs/2026-10-23-yoyogi/dsc03169.jpg" alt="Matchday at Yoyogi Park" loading="lazy" /></a><a href="media/photos/2026-10-23-yoyogi/dsc03310.jpg" data-full="media/photos/2026-10-23-yoyogi/dsc03310.jpg" data-caption="Matchday at Yoyogi Park, 23 Oct 2026. Photo: Molly Shiroishi (@mshiroishi)"><img src="media/thumbs/2026-10-23-yoyogi/dsc03310.jpg" alt="Matchday at Yoyogi Park" loading="lazy" /></a></div>
-        </div>
-      </section>
-
-      <section class="section on-light">
-        <div class="wrap">
-          <div class="partner reveal">
-            <div class="partner__logo">Match<br />Tokyo</div>
-            <div>
-              <p class="kicker">Club partner</p>
-              <h3>MATCH Tokyo</h3>
-              <p>A football community that runs games and friendlies across the city. Its founder, Matthew Chadwell, has backed Minerva FC since our first game, from pitch costs to finding us opponents.</p>
-            </div>
-            <a class="btn btn--black" href="https://www.matchtokyo.com" target="_blank" rel="noopener">Visit <i>→</i></a>
-          </div>
-        </div>
-      </section>
-
-      <section class="join">
-        <div class="wrap">
-          <p class="kicker" style="color:var(--gold)">Join Minerva FC</p>
-          <h2 class="display">Come for the football.</h2>
-          <p>Stay for the people. Friday games with Minervans and locals, any level, guys and girls. Never played before? Perfect.</p>
-          <div class="join__btns">
-            <a class="btn btn--gold" href="https://t.me/+DzLqBHH04WA5MmZk" target="_blank" rel="noopener">Join the Telegram <i>→</i></a>
-            <a class="btn btn--line" href="https://community.minerva.edu/ventures/114045" target="_blank" rel="noopener">Community Portal</a>
-            <a class="btn btn--line" href="https://www.instagram.com/_minervafc/" target="_blank" rel="noopener">Instagram</a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div class="wrap footer__top">
-        <div class="footer__brand">
-          <img src="pack/logo/svg/mark/minerva-mark-white.svg" alt="" width="54" height="64" />
-          <span class="wordmark">Minerva FC</span>
-          <p>Minerva University's football club. Every level, every city, against the locals wherever we land.</p>
-        </div>
-        <div>
-          <h4 class="kicker">Club</h4>
-          <ul>
-            <li><a href="news.html">News</a></li>
-            <li><a href="matches.html">Matches</a></li>
-            <li><a href="squad.html">Squad</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="club.html">Our story</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="kicker">Connect</h4>
-          <ul>
-            <li><a href="https://t.me/+DzLqBHH04WA5MmZk" target="_blank" rel="noopener">Telegram group</a></li>
-            <li><a href="https://www.instagram.com/_minervafc/" target="_blank" rel="noopener">Instagram</a></li>
-            <li><a href="https://community.minerva.edu/ventures/114045" target="_blank" rel="noopener">Community Portal</a></li>
-            <li><a href="join.html">Join the squad</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="kicker">More</h4>
-          <ul>
-            <li><a href="https://www.matchtokyo.com" target="_blank" rel="noopener">MATCH Tokyo</a></li>
-            <li><a href="brand/">Brand pack</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="wrap footer__bottom">
-        <p>© <span data-year>2026</span> Minerva FC. A Student Initiative at Minerva University, not the university's official team. Photos by Molly Shiroishi (@mshiroishi), @shiroishi_photo and club members.</p>
-        <p><a href="https://www.hyuwa.dev/" target="_blank" rel="noopener">Site by hyuwa.dev</a></p>
-      </div>
-    </footer>
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
-      <div class="lightbox__bar">
-        <p data-caption></p>
-        <button class="lightbox__close" type="button" aria-label="Close">×</button>
-      </div>
-      <div class="lightbox__stage">
-        <img alt="" />
-        <button class="lightbox__nav lightbox__nav--prev" type="button" data-prev aria-label="Previous photo">←</button>
-        <button class="lightbox__nav lightbox__nav--next" type="button" data-next aria-label="Next photo">→</button>
-      </div>
-      <p class="lightbox__count" data-count></p>
-    </div>
-    <script type="speculationrules">
-      { "prerender": [{ "where": { "selector_matches": ".mainnav a, .card, .crest" }, "eagerness": "moderate" }] }
-    </script>
-    <script src="js/site.js" defer></script>
-  </body>
-</html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Many cities. One club. · Minerva FC</title><meta name="description" content="Minerva University&#x27;s football club. Explore Tokyo matchdays, results, films and Friday games.">
+<meta name="theme-color" content="#121a16"><meta property="og:title" content="Many cities. One club. · Minerva FC">
+<meta property="og:description" content="Minerva University&#x27;s football club. Explore Tokyo matchdays, results, films and Friday games."><meta property="og:type" content="website">
+<meta property="og:image" content="https://minervafc.hyuwa.dev/media/photos/2026-10-23-yoyogi/dsc03310.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://minervafc.hyuwa.dev/"><meta property="og:url" content="https://minervafc.hyuwa.dev/">
+<link rel="icon" href="pack/icons/favicon-32.png"><link rel="apple-touch-icon" href="pack/icons/apple-touch-icon-180.png">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css"><script defer src="js/site.js"></script>
+</head><body>
+    <a class="skip" href="#top">Skip to content</a>
+    <div class="strap"><div class="frame"><span><i class="japan" aria-hidden="true"></i> Tokyo, Japan</span>
+      <span>Minerva University · Student football</span></div></div>
+    <header class="mast"><div class="frame">
+      <a class="identity" href="index.html" aria-label="Minerva FC home"><img src="pack/logo/svg/mark/minerva-mark-black.svg" width="38" height="44" alt="">Minerva FC</a>
+      <nav class="desktopnav" aria-label="Primary"><a href="news.html">News</a><a href="matches.html">Match centre</a><a href="squad.html">Squad</a><a href="gallery.html">Gallery</a><a href="club.html">The club</a></nav>
+      <div class="mast-actions"><button type="button" class="iconbtn" data-open="search-panel" aria-label="Search the site"><i class="lens" aria-hidden="true"></i></button>
+      <a class="join-link" href="join.html">Join the club <span aria-hidden="true">↗</span></a>
+      <button class="iconbtn mobile-menu" type="button" aria-label="Open navigation" data-open="menu-panel"><i class="menu-lines" aria-hidden="true"></i></button></div>
+    </div></header>
+    <dialog class="panel" id="menu-panel" aria-labelledby="menu-title">
+      <div class="panel-head"><strong id="menu-title">Explore Minerva FC</strong><button type="button" aria-label="Close navigation" data-close>×</button></div>
+      <nav class="panel-nav" aria-label="Mobile navigation"><a href="index.html">Home</a><a href="news.html">News</a><a href="matches.html">Match centre</a><a href="squad.html">Squad</a><a href="gallery.html">Gallery</a><a href="club.html">The club</a><a href="join.html">Join the club</a><a href="brand/">Brand library</a></nav>
+    </dialog>
+    <dialog class="panel search-panel" id="search-panel" aria-labelledby="search-title" data-base="">
+      <div class="panel-head"><h2 id="search-title">Search the club</h2><button type="button" aria-label="Close search" data-close>×</button></div>
+      <label class="searchbox"><i class="lens" aria-hidden="true"></i><input type="search" placeholder="Search matches, places, photos…" aria-label="Search matches, places and photos" autocomplete="off"></label>
+      <p class="micro" data-search-status role="status"></p><ul class="search-results"></ul>
+    </dialog>
+<main id="top"><section class="programme"><div class="poster-lines" aria-hidden="true"></div>
+      <div class="poster-disc" aria-hidden="true"><span lang="ja">東京</span></div>
+      <div class="player-art" aria-hidden="true"><div class="runner"><img src="media/photos/2026-10-23-yoyogi/dsc03310.jpg" srcset="media/thumbs/2026-10-23-yoyogi/dsc03310.jpg 720w, media/photos/2026-10-23-yoyogi/dsc03310.jpg 2000w" sizes="(max-width: 700px) 115vw, 80vw" width="2000" height="1336" alt="" fetchpriority="high" decoding="async"></div><div class="ball"><img src="media/photos/2026-10-23-yoyogi/dsc03310.jpg" srcset="media/thumbs/2026-10-23-yoyogi/dsc03310.jpg 720w, media/photos/2026-10-23-yoyogi/dsc03310.jpg 2000w" sizes="(max-width: 700px) 115vw, 80vw" width="2000" height="1336" alt="" fetchpriority="high" decoding="async"></div></div>
+      <div class="frame programme-inner"><div class="poster-copy">
+        <p class="micro flag">Minerva University Football Club</p>
+        <h1>Many cities.<br><em>One club.</em></h1>
+        <p class="poster-dek">Born in Buenos Aires. Playing in Tokyo.<br>Football wherever Minerva lands.</p>
+        <div class="actions"><a class="action solid" href="club.html">Explore the club<i aria-hidden="true">↗</i></a><a class="watch" href="#films"><span>▶</span> Watch the huddle</a></div>
+      </div></div>
+      <div class="poster-foot frame"><span>Yoyogi Park <i>/</i> Tokyo, JP</span><span>Photography · Molly Shiroishi</span></div>
+      </section><section class="result-wire" aria-label="Latest result"><div class="frame">
+      <div class="wire-label"><span class="micro signal">Latest result</span><strong>MATCH Tokyo 5-a-side Cup</strong></div>
+      <div class="wire-teams"><img src="pack/logo/svg/mark/minerva-mark-white.svg" alt=""><b>Minerva FC</b><span>Win</span><b>TUJ</b></div>
+      <a href="news/5-a-side-cup-win-over-tuj.html">Match report ↗</a></div></section>
+      <section class="frame block"><div class="section-head"><h2>The newsroom</h2><a class="action text-link" href="news.html">All stories<i aria-hidden="true">↗</i></a></div><div class="edition"><a class="dispatch dispatch-lead" data-category="Match report" href="news/5-a-side-cup-win-over-tuj.html">
+      <div class="dispatch-picture"><img src="media/photos/2026-11-23-cup/minerva3.jpg" srcset="media/thumbs/2026-11-23-cup/minerva3.jpg 720w, media/photos/2026-11-23-cup/minerva3.jpg 2000w" sizes="(max-width: 700px) 100vw, 55vw" width="2000" height="1336" alt="" loading="lazy" decoding="async"><span class="round-arrow" aria-hidden="true">↗</span></div>
+      <div class="dispatch-copy"><p class="micro">Match report <i>/</i> 23 Nov 2026</p>
+      <h3>Minerva FC beat Temple University Japan at the MATCH Tokyo Cup</h3><p>Seven Minervans, a holiday Monday, and a win over TUJ in a 5-a-side tournament with teams from across Tokyo.</p></div></a><a class="dispatch" data-category="Match report" href="news/matchday-at-yoyogi-park.html">
+      <div class="dispatch-picture"><img src="media/photos/2026-10-23-yoyogi/dsc03214.jpg" srcset="media/thumbs/2026-10-23-yoyogi/dsc03214.jpg 720w, media/photos/2026-10-23-yoyogi/dsc03214.jpg 2000w" sizes="(max-width: 700px) 100vw, 55vw" width="2000" height="1336" alt="" loading="lazy" decoding="async"><span class="round-arrow" aria-hidden="true">↗</span></div>
+      <div class="dispatch-copy"><p class="micro">Match report <i>/</i> 23 Oct 2026</p>
+      <h3>Matchday at Yoyogi Park</h3></div></a><a class="dispatch" data-category="Match report" href="news/the-cameroon-game.html">
+      <div class="dispatch-picture"><img src="media/photos/2026-10-09-tennozu/match-tokyo-2026-10-09-photo-1.jpg" srcset="media/thumbs/2026-10-09-tennozu/match-tokyo-2026-10-09-photo-1.jpg 720w, media/photos/2026-10-09-tennozu/match-tokyo-2026-10-09-photo-1.jpg 2000w" sizes="(max-width: 700px) 100vw, 55vw" width="2000" height="1125" alt="" loading="lazy" decoding="async"><span class="round-arrow" aria-hidden="true">↗</span></div>
+      <div class="dispatch-copy"><p class="micro">Match report <i>/</i> 9 Oct 2026</p>
+      <h3>For 90 minutes, we were just a team</h3></div></a></div></section>
+      <section class="cinema block" id="films"><div class="frame"><div class="section-head"><h2>Film room</h2><a class="action text-link" href="gallery.html#video">Video archive<i aria-hidden="true">↗</i></a></div><div class="film-grid"><div><video data-player controls playsinline preload="none" aria-label="The huddle" poster="media/video/chant.jpg" src="media/video/chant.mp4"></video>
+      <p class="film-caption"><b data-film-label>The huddle</b><span>Filmed by the squad · Tokyo Cup</span></p></div>
+      <div class="film-list" aria-label="Choose a matchday film"><a class="film-choice" href="media/video/chant.mp4" data-film="chant" aria-current="true"><img loading="lazy" src="media/video/chant.jpg" alt=""><span>The huddle</span><i aria-hidden="true">▶</i></a><a class="film-choice" href="media/video/warmup.mp4" data-film="warmup" aria-current="false"><img loading="lazy" src="media/video/warmup.jpg" alt=""><span>Before kick-off</span><i aria-hidden="true">▶</i></a><a class="film-choice" href="media/video/match.mp4" data-film="match" aria-current="false"><img loading="lazy" src="media/video/match.jpg" alt=""><span>In play</span><i aria-hidden="true">▶</i></a><a class="film-choice" href="media/video/bench.mp4" data-film="bench" aria-current="false"><img loading="lazy" src="media/video/bench.jpg" alt=""><span>On the bench</span><i aria-hidden="true">▶</i></a></div></div></div></section>
+      <section class="frame block"><div class="section-head"><h2>On the touchline</h2><a class="action text-link" href="gallery.html">All albums<i aria-hidden="true">↗</i></a></div><div class="albums"><a class="album-card" href="gallery.html#2026-11-23-cup"><img src="media/photos/2026-11-23-cup/minerva6.jpg" srcset="media/thumbs/2026-11-23-cup/minerva6.jpg 720w, media/photos/2026-11-23-cup/minerva6.jpg 2000w" sizes="(max-width: 700px) 100vw, 55vw" width="2000" height="1336" alt="" loading="lazy" decoding="async">
+      <div><p class="micro">23 Nov 2026 · 12 photos</p><h3>MATCH Tokyo 5-a-side Cup <i>↗</i></h3></div></a><a class="album-card" href="gallery.html#2026-10-23-yoyogi"><img src="media/photos/2026-10-23-yoyogi/dsc03243.jpg" srcset="media/thumbs/2026-10-23-yoyogi/dsc03243.jpg 720w, media/photos/2026-10-23-yoyogi/dsc03243.jpg 2000w" sizes="(max-width: 700px) 100vw, 55vw" width="2000" height="1336" alt="" loading="lazy" decoding="async">
+      <div><p class="micro">23 Oct 2026 · 39 photos</p><h3>Matchday at Yoyogi Park <i>↗</i></h3></div></a></div></section>
+      <section class="recruit"><div class="frame"><div><p class="micro flag">Open to every Minervan</p><h2>Play on Friday.</h2></div><a class="action solid" href="join.html">Join the squad<i aria-hidden="true">↗</i></a></div></section></main>
+    <footer class="colophon"><div class="frame">
+      <div class="foot-top"><a class="foot-name" href="index.html">Minerva FC</a>
+      <nav aria-label="Club links"><a href="news.html">News</a><a href="matches.html">Match centre</a><a href="squad.html">Squad</a><a href="gallery.html">Gallery</a><a href="club.html">The club</a><a href="join.html">Join the club</a></nav>
+      <nav aria-label="Connect"><a href="https://t.me/+DzLqBHH04WA5MmZk">Telegram ↗</a><a href="https://www.instagram.com/_minervafc/">Instagram ↗</a>
+      <a href="https://community.minerva.edu/ventures/114045">Community Portal ↗</a><a href="brand/">Brand library</a></nav></div>
+      <div class="fine"><p>Minerva FC is a Student Initiative at Minerva University, not the university’s official team. Photography by Molly Shiroishi, @shiroishi_photo and club members.</p>
+      <a href="https://www.hyuwa.dev/">Site by hyuwa.dev ↗</a></div></div></footer>
+</body></html>

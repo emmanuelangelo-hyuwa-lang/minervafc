@@ -1,152 +1,158 @@
-/* Minerva FC · club site (vanilla, no dependencies) */
 (() => {
   "use strict";
+  const all = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-  const $ = (s, el = document) => el.querySelector(s);
-  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
-
-  /* ---------- menu (small screens) ---------- */
-  const burger = $("#burger");
-  const setMenu = (open) => {
-    document.body.classList.toggle("menu-open", open);
-    burger?.setAttribute("aria-expanded", String(open));
-    document.documentElement.style.overflow = open ? "hidden" : "";
-  };
-  burger?.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
-  document.addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
-  $$(".drawer a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
-
-  /* ---------- hero video: play muted, offer the chant with sound ---------- */
-  const heroVideo = $("#hero-video");
-  const sound = $("#sound");
-  if (heroVideo) {
-    const saveData = navigator.connection?.saveData;
-    if (reduceMotion || saveData) {
-      heroVideo.removeAttribute("autoplay");
-      heroVideo.pause();
-    } else {
-      heroVideo.play().catch(() => {});
+  all("[data-open]").forEach(button => button.addEventListener("click", () => {
+    document.getElementById(button.dataset.open).showModal();
+  }));
+  all("dialog").forEach(dialog => {
+    dialog.querySelector("[data-close]")?.addEventListener("click", () => dialog.close());
+    if (dialog.classList.contains("panel")) {
+      dialog.addEventListener("click", event => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+      });
     }
-    sound?.addEventListener("click", () => {
-      const on = sound.getAttribute("aria-pressed") !== "true";
-      heroVideo.muted = !on;
-      if (on) {
-        heroVideo.currentTime = 0;
-        heroVideo.play().catch(() => {});
-      }
-      sound.setAttribute("aria-pressed", String(on));
-      sound.querySelector(".label").textContent = on ? "Sound on" : "Hear the huddle";
-    });
-  }
-
-  // only one clip plays at a time
-  $$("video[controls]").forEach((v) =>
-    v.addEventListener("play", () => {
-      $$("video[controls]").forEach((o) => o !== v && o.pause());
-      if (heroVideo && !heroVideo.muted) {
-        heroVideo.muted = true;
-        sound?.setAttribute("aria-pressed", "false");
-      }
-    })
-  );
-
-  /* ---------- squad rail ---------- */
-  $$("[data-rail]").forEach((rail) => {
-    const track = $(".rail__track", rail);
-    const step = () => track.clientWidth * 0.8;
-    $("[data-prev]", rail)?.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
-    $("[data-next]", rail)?.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+  });
+  window.addEventListener("pageshow", () => document.querySelector("#menu-panel[open]")?.close());
+  matchMedia("(min-width: 851px)").addEventListener("change", event => {
+    if (event.matches) document.querySelector("#menu-panel[open]")?.close();
   });
 
-  /* ---------- gallery filter ---------- */
-  const filters = $$("[data-filter]");
-  filters.forEach((btn) =>
-    btn.addEventListener("click", () => {
-      const f = btn.dataset.filter;
-      filters.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-      $$(".gallery-group").forEach((g) => (g.hidden = f !== "all" && g.dataset.group !== f));
-      history.replaceState(null, "", f === "all" ? location.pathname : `#${f}`);
-    })
-  );
-  if (filters.length && location.hash) {
-    filters.find((b) => b.dataset.filter === location.hash.slice(1))?.click();
-  }
-
-  /* ---------- lightbox ---------- */
-  const lb = $("#lightbox");
-  if (lb) {
-    const img = $("img", lb);
-    const cap = $("[data-caption]", lb);
-    const count = $("[data-count]", lb);
-    let items = [];
-    let i = 0;
-
-    const show = () => {
-      const it = items[i];
-      img.src = it.dataset.full;
-      img.alt = it.dataset.alt || "";
-      cap.textContent = it.dataset.caption || "";
-      count.textContent = `${i + 1} / ${items.length}`;
+  const search = document.querySelector("#search-panel");
+  if (search) {
+    const input = search.querySelector("input");
+    const list = search.querySelector("ul");
+    const status = search.querySelector("[data-search-status]");
+    const base = search.dataset.base;
+    let entries;
+    const render = () => {
+      if (!entries) return;
+      const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const matches = entries.filter(entry => {
+        const searchable = [entry.title, entry.type, entry.terms].join(" ").toLowerCase();
+        return words.every(word => searchable.includes(word));
+      });
+      list.replaceChildren();
+      status.textContent = words.length ? (matches.length ? matches.length + (matches.length === 1 ? " result" : " results") : "No results. Try a place, team or match.") : "Explore the club";
+      (words.length ? matches : matches.slice(0, 7)).forEach(entry => {
+        const item = document.createElement("li");
+        const a = document.createElement("a");
+        const tag = document.createElement("small");
+        a.href = base + entry.url;
+        a.textContent = entry.title;
+        tag.textContent = entry.type;
+        a.append(tag);
+        item.append(a);
+        list.append(item);
+      });
     };
-    const open = (el) => {
-      items = $$("[data-full]").filter((x) => !x.closest("[hidden]"));
-      i = Math.max(0, items.indexOf(el));
-      show();
-      lb.classList.add("lightbox--open");
-      lb.setAttribute("aria-hidden", "false");
-      document.documentElement.style.overflow = "hidden";
-      $(".lightbox__close", lb).focus();
-    };
-    const close = () => {
-      lb.classList.remove("lightbox--open");
-      lb.setAttribute("aria-hidden", "true");
-      document.documentElement.style.overflow = "";
-      img.removeAttribute("src");
-    };
-    const go = (d) => {
-      i = (i + d + items.length) % items.length;
-      show();
-    };
-
-    document.addEventListener("click", (e) => {
-      const t = e.target.closest("[data-full]");
-      if (!t) return;
-      e.preventDefault();
-      open(t);
+    input.addEventListener("input", render);
+    document.querySelector('[data-open="search-panel"]').addEventListener("click", async () => {
+      input.focus();
+      if (!entries) {
+        status.textContent = "Loading the club index…";
+        try {
+          const response = await fetch(base + "js/search-index.json");
+          if (!response.ok) throw new Error("Index unavailable");
+          entries = await response.json();
+        } catch {
+          status.textContent = "Search could not load. Close and reopen it to retry.";
+          return;
+        }
+      }
+      render();
     });
-    $("[data-prev]", lb).addEventListener("click", () => go(-1));
-    $("[data-next]", lb).addEventListener("click", () => go(1));
-    $(".lightbox__close", lb).addEventListener("click", close);
-    lb.addEventListener("click", (e) => e.target.classList.contains("lightbox__stage") && close());
-    document.addEventListener("keydown", (e) => {
-      if (!lb.classList.contains("lightbox--open")) return;
-      if (e.key === "Escape") close();
-      if (e.key === "ArrowLeft") go(-1);
-      if (e.key === "ArrowRight") go(1);
-    });
-    // swipe on phones
-    let x0 = null;
-    lb.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
-    lb.addEventListener("touchend", (e) => {
-      if (x0 === null) return;
-      const dx = e.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
-      x0 = null;
+    list.addEventListener("click", event => {
+      if (event.target.closest("a")) search.close();
     });
   }
 
-  /* ---------- reveals ---------- */
-  const io = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        en.target.classList.add("in");
-        io.unobserve(en.target);
-      }),
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
-  );
-  $$(".reveal").forEach((el) => io.observe(el));
+  const filters = all("[data-news-filter]");
+  filters.forEach(button => button.addEventListener("click", () => {
+    filters.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    all("[data-category]").forEach(card => {
+      card.hidden = button.dataset.newsFilter !== "All stories" && card.dataset.category !== button.dataset.newsFilter;
+    });
+  }));
+
+  all(".film-grid").forEach(room => {
+    const video = room.querySelector("video");
+    const choices = all("[data-film]", room);
+    const select = link => {
+      const label = link.querySelector("span").textContent;
+      choices.forEach(item => item.setAttribute("aria-current", String(item === link)));
+      if (video.src !== link.href) {
+        video.poster = link.querySelector("img").src;
+        video.src = link.href;
+      }
+      room.querySelector("[data-film-label]").textContent = label;
+      video.setAttribute("aria-label", label);
+      video.play().catch(() => {});
+    };
+    choices.forEach(link => link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      select(link);
+    }));
+    document.querySelector('a.watch[href="#films"]')?.addEventListener("click", () => select(choices[0]));
+  });
+
+  const albums = all("[data-album]");
+  if (albums.length) {
+    const sync = () => {
+      const selected = albums.find(link => link.dataset.album === location.hash.slice(1)) || albums[0];
+      albums.forEach(link => link.setAttribute("aria-current", String(link === selected)));
+      all("[data-group]").forEach(group => {
+        group.hidden = selected.dataset.album !== "all" && group.dataset.group !== selected.dataset.album;
+        if (group.hidden) all("video", group).forEach(video => video.pause());
+      });
+    };
+    albums.forEach(link => link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.href !== link.href) history.pushState(null, "", link.href);
+      sync();
+    }));
+    window.addEventListener("hashchange", sync);
+    window.addEventListener("popstate", sync);
+    window.addEventListener("pageshow", sync);
+    sync();
+  }
+
+  const viewer = document.querySelector("#photo-panel");
+  if (viewer) {
+    const image = viewer.querySelector("img");
+    let photos = [];
+    let index = 0;
+    let startX;
+    const show = step => {
+      index = (index + step + photos.length) % photos.length;
+      const link = photos[index];
+      image.src = link.href;
+      image.alt = link.querySelector("img").alt;
+      viewer.querySelector("[data-caption]").textContent = link.dataset.caption;
+      viewer.querySelector("[data-count]").textContent = "Photo " + (index + 1) + " / " + photos.length;
+    };
+    all("[data-photo]").forEach(link => link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      photos = all("[data-photo]", link.closest("[data-group]") || document);
+      index = photos.indexOf(link);
+      show(0);
+      viewer.showModal();
+    }));
+    all("[data-step]", viewer).forEach(button => button.addEventListener("click", () => show(Number(button.dataset.step))));
+    viewer.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft") show(-1);
+      if (event.key === "ArrowRight") show(1);
+    });
+    viewer.addEventListener("touchstart", event => {startX = event.touches[0].clientX;}, {passive:true});
+    viewer.addEventListener("touchend", event => {
+      const distance = event.changedTouches[0].clientX - startX;
+      if (Math.abs(distance) > 60) show(distance < 0 ? 1 : -1);
+    }, {passive:true});
+    viewer.addEventListener("close", () => image.removeAttribute("src"));
+  }
 })();

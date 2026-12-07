@@ -7,6 +7,8 @@ pack/ does not mean hand-editing forty cards. Run it from the repo root:
     python3 scripts/build.py
 """
 from pathlib import Path
+
+from layout import footer, header
 from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -334,10 +336,9 @@ def overview(counts: dict, zip_all: Path) -> str:
             </div>
           </a>""")
     return f"""
-      <section class="tour">
+      <section class="tour frame block">
         <div class="lib__head">
-          <p class="section__eyebrow mono">Inside the pack</p>
-          <h2 class="lib__title">Five folders, <em class="serif">one identity</em></h2>
+          <h2 class="lib__title">Asset catalogue</h2>
           <p class="section__sub">Pick a folder to preview and download files one by one, or take the lot in a single zip ({size(zip_all)}).</p>
         </div>
         <div class="tour__grid">{''.join(out)}
@@ -364,6 +365,8 @@ def main() -> None:
     def page(file, title, nav_current, main_html):
         html = (
             shell.replace("{{TITLE}}", title)
+            .replace("{{HEADER}}", header("../", "brand/"))
+            .replace("{{FOOTER}}", footer("../"))
             .replace("{{CANONICAL}}", "brand/" + ("" if file == "index.html" else file))
             .replace("{{NAV}}", nav(nav_current))
             .replace("{{MAIN}}", main_html)
@@ -380,7 +383,7 @@ def main() -> None:
         print("wrote", file)
 
     hero = (ROOT / "scripts/hero.html").read_text()
-    page("index.html", "Minerva FC · Brand Pack", "", hero + overview(counts, zip_all))
+    page("index.html", "Minerva FC · Brand Pack", "", hero.replace("{{ZIP_ALL}}", rel(zip_all)) + overview(counts, zip_all))
 
     bodies = {
         "logo.html": "".join(logo_section(i + 1, *l) for i, l in enumerate(LOCKUPS)),
@@ -391,13 +394,13 @@ def main() -> None:
     }
     for i, (file, _, title, eyebrow, heading, sub) in enumerate(PAGES):
         main_html = f"""
-      <section class="page-head">
+      <section class="section-intro frame">
         <p class="section__eyebrow mono reveal">{eyebrow}</p>
         <h1 class="page-head__title reveal">{heading}</h1>
         <p class="section__sub reveal">{sub}</p>
       </section>
 
-      <div class="lib">{directory(file, counts, bundles)}
+      <div class="lib frame">{directory(file, counts, bundles)}
 
         <div class="lib__main">
           {bodies[file]}
