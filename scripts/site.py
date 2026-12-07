@@ -148,6 +148,7 @@ def dims(slug, name):
 NEWS = [
     {
         "slug": "5-a-side-cup-win-over-tuj",
+        "cover": {'headline': ('A win in', 'Tokyo.'), 'photo': 'minerva7', 'summary': 'Seven Minervans took on the city at the MATCH Tokyo Cup, with a win over Temple University Japan.'},
         "date": "23 Nov 2026",
         "tag": "Match report",
         "title": "Minerva FC beat Temple University Japan at the MATCH Tokyo Cup",
@@ -159,13 +160,14 @@ NEWS = [
             "The highlight of the day was beating Temple University Japan. Everyone played with real passion, and it meant something to go up against another university in Tokyo and come out on top.",
             "<h2>Getting better as the day went on</h2>",
             "We didn't get the overall result we hoped for in the tournament. What stood out instead was how the team kept reworking the game plan between matches, moving people around to make the most of everyone's strengths, and getting better with every game.",
-            "At one point we got into a huddle, hands in the middle, and did the chant. It's on the homepage with the sound on.",
+            'At one point we got into a huddle, hands in the middle, and did the chant. You can hear it in <a href="../gallery.html#video">the matchday films</a>.',
             "Thank you to MATCH Tokyo for organising, and to everyone who played. Tokyo internationals, local teams and other universities all in one place is exactly what this club is for.",
         ],
         "gallery": "2026-11-23-cup",
     },
     {
         "slug": "matchday-at-yoyogi-park",
+        "cover": {'headline': ('Friday at', 'Yoyogi.'), 'photo': 'dsc03310', 'summary': 'Eight Minervans, the local players and a Friday afternoon on the pitch in Shibuya.'},
         "date": "23 Oct 2026",
         "tag": "Match report",
         "title": "Matchday at Yoyogi Park",
@@ -181,6 +183,7 @@ NEWS = [
     },
     {
         "slug": "the-cameroon-game",
+        "cover": {'headline': ('Ninety', 'minutes.'), 'photo': 'match-tokyo-2026-10-09-photo-1', 'summary': 'At Tennozu Park, an 11-a-side game brought the team together.'},
         "date": "9 Oct 2026",
         "tag": "Match report",
         "title": "For 90 minutes, we were just a team",
@@ -233,8 +236,9 @@ NEWS = [
 # chrome
 # ---------------------------------------------------------------------------
 NAV = [
-    ("news.html", "News"),
+    ("index.html", "Home"),
     ("matches.html", "Matches"),
+    ("news.html", "News"),
     ("squad.html", "Squad"),
     ("gallery.html", "Gallery"),
     ("club.html", "Club"),
@@ -255,11 +259,9 @@ def head(title, desc, base, path, image):
     <meta property="og:url" content="{SITE}{path}" />
     <meta property="og:image" content="{SITE}{image}" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#09271e" />
     <link rel="canonical" href="{SITE}{path}" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="preload" as="font" type="font/woff2" href="{base}fonts/barlow-condensed-extrabold-italic.woff2" crossorigin />
     <link rel="stylesheet" href="{base}css/site.css" />
     <link rel="icon" type="image/png" sizes="32x32" href="{base}pack/icons/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="64x64" href="{base}pack/icons/favicon-64.png" />
@@ -277,27 +279,25 @@ def header(base, current):
         for f, label in NAV + [("join.html", "Join")]
     )
     return f"""
+    <a class="skip" href="#content">Skip to content</a>
     <div class="utility">
       <div class="wrap">
+        <p class="location"><span aria-hidden="true"></span> Tokyo, Japan <i aria-hidden="true">/</i> Season 2026</p>
         <nav aria-label="Elsewhere">
-          <a href="{base}index.html" aria-current="true">Club</a>
-          <a href="{LINKS['instagram']}" target="_blank" rel="noopener">Instagram</a>
-          <a href="{LINKS['telegram']}" target="_blank" rel="noopener">Telegram</a>
-          <a href="{LINKS['community']}" target="_blank" rel="noopener">Community Portal</a>
+          <a href="{LINKS['instagram']}" target="_blank" rel="noopener">Instagram ↗</a>
+          <a href="{LINKS['telegram']}" target="_blank" rel="noopener">Telegram ↗</a>
           <a href="{base}brand/">Brand pack</a>
         </nav>
-        <p class="utility__where">Now playing in <b>Tokyo</b></p>
       </div>
     </div>
 
     <header class="header">
       <div class="wrap">
         <a class="crest" href="{base}index.html" aria-label="Minerva FC home">
-          <img src="{base}pack/logo/svg/mark/minerva-mark-white.svg" alt="" width="39" height="46" />
-          <span class="wordmark">Minerva FC</span>
+          <img src="{base}thumbs/horizontal/minerva-horizontal-gold.png" alt="" width="175" height="54" />
         </a>
         <nav class="mainnav" aria-label="Main">{nav}</nav>
-        <a class="btn btn--gold btn--sm header__cta" href="{base}join.html">Join the squad</a>
+        <a class="btn btn--gold btn--sm header__cta" href="{base}join.html"{" aria-current=\"page\"" if current == "join.html" else ""}>Join the club <i aria-hidden="true">↗</i></a>
         <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
       </div>
     </header>
@@ -319,8 +319,7 @@ def footer(base):
     <footer class="footer">
       <div class="wrap footer__top">
         <div class="footer__brand">
-          <img src="{base}pack/logo/svg/mark/minerva-mark-white.svg" alt="" width="54" height="64" />
-          <span class="wordmark">Minerva FC</span>
+          <img src="{base}thumbs/horizontal/minerva-horizontal-gold.png" alt="Minerva FC" width="175" height="54" />
           <p>Minerva University's football club. Every level, every city, against the locals wherever we land.</p>
         </div>
         <div>
@@ -359,7 +358,7 @@ def footer(base):
 
 def lightbox():
     return """
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+    <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
       <div class="lightbox__bar">
         <p data-caption></p>
         <button class="lightbox__close" type="button" aria-label="Close">×</button>
@@ -370,7 +369,7 @@ def lightbox():
         <button class="lightbox__nav lightbox__nav--next" type="button" data-next aria-label="Next photo">→</button>
       </div>
       <p class="lightbox__count" data-count></p>
-    </div>"""
+    </dialog>"""
 
 
 def tail(base, extra=""):
@@ -386,10 +385,10 @@ def tail(base, extra=""):
 
 def page(file, title, desc, current, body, base="", image="media/photos/2026-11-23-cup/minerva3.jpg", extra=""):
     path = "" if file == "index.html" else file
-    html = head(title, desc, base, path, image) + header(base, current) + "\n    <main>" + body + "\n    </main>\n" + footer(base) + tail(base, extra)
+    html = head(title, desc, base, path, image) + header(base, current) + "\n    <main id=\"content\">" + body + "\n    </main>\n" + footer(base) + tail(base, extra)
     out = ROOT / file
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(html)
+    out.write_text("\n".join(line.rstrip() for line in html.splitlines()) + "\n")
     print("wrote", file)
 
 
@@ -467,13 +466,13 @@ def join_card(base=""):
 def gallery_items(slug, base="", limit=None):
     meta = SETS[slug]
     out = []
-    for p in MANIFEST[slug][:limit]:
+    for index, p in enumerate(MANIFEST[slug][:limit], 1):
         name = p["name"]
         cap = f"{meta['title']}, {meta['place']}, {meta['date']}. {meta['credit_text']}"
         out.append(
             f"""
             <figure>
-              <button type="button" data-full="{photo(slug, name, base)}" data-caption="{escape(cap)}" data-alt="{escape(meta['title'])}" aria-label="Open photo">
+              <button type="button" data-full="{photo(slug, name, base)}" data-caption="{escape(cap)}" data-alt="{escape(meta['title'])}" aria-label="Open {escape(meta['title'])} photo {index}">
                 <img src="{photo(slug, name, base, 'thumbs')}" alt="{escape(meta['title'])}, {escape(meta['place'])}" width="{min(p['w'], 720)}" height="{round(min(p['w'], 720) * p['h'] / p['w'])}" loading="lazy" decoding="async" />
               </button>
             </figure>"""
@@ -497,139 +496,76 @@ def join_band(base=""):
       </section>"""
 
 
-SOUND_ICON = """<svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m23 9-6 6M17 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>"""
+def cover_story(story, index):
+    cover = story["cover"]
+    album = story["gallery"]
+    name = cover["photo"]
+    first, second = cover["headline"]
+    return f"""
+        <article class="cover" data-story {"" if index == 0 else "hidden"}>
+          <img class="cover__photo" src="{photo(album, name)}"
+            srcset="{photo(album, name, size='thumbs')} 720w, {photo(album, name)} {dims(album, name)[0]}w"
+            sizes="(max-width: 700px) 100vw, 80vw" alt=""
+            {"fetchpriority='high'" if index == 0 else "loading='lazy'"} />
+          <div class="cover__copy wrap">
+            <p class="cover__meta"><span>{story['tag']}</span><time datetime="{album[:10]}">{story['date']}</time></p>
+            <h2 class="cover__title">{first} <em>{second}</em></h2>
+            <p class="cover__summary">{cover['summary']}</p>
+            <div class="cover__actions">
+              <a class="btn btn--gold" href="news/{story['slug']}.html">Read match report <i aria-hidden="true">→</i></a>
+              <a class="cover__gallery" href="gallery.html#{album}">View photos ↗</a>
+            </div>
+          </div>
+          <p class="cover__credit">{SETS[album]['credit_text']}</p>
+        </article>"""
 
 
-# ---------------------------------------------------------------------------
-# pages
-# ---------------------------------------------------------------------------
 def home():
-    last = MATCHES[0]
-    mosaic = [("2026-11-23-cup", "minerva6"), ("2026-10-23-yoyogi", "dsc03175"), ("2026-11-23-cup", "minerva7"),
-              ("2026-10-23-yoyogi", "dsc03169"), ("2026-10-23-yoyogi", "dsc03310")]
-    mosaic_html = "".join(
-        f'<a href="{photo(s, n)}" data-full="{photo(s, n)}" data-caption="{escape(SETS[s]["title"] + ", " + SETS[s]["date"] + ". " + SETS[s]["credit_text"])}"><img src="{photo(s, n, "", "thumbs")}" alt="{escape(SETS[s]["title"])}" loading="lazy" /></a>'
-        for s, n in mosaic
-    )
+    stories = [story for story in NEWS if story.get("cover")]
+    last = next(m for m in MATCHES if not m.get("off"))
+    day, mon, _ = last["date"]
     body = f"""
-      <section class="hero">
-        <div class="hero__media">
-          <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="media/video/chant.jpg">
-            <source src="media/video/chant.mp4" type="video/mp4" />
-          </video>
-        </div>
-        <div class="wrap">
-          <p class="kicker hero__kicker">Minerva University · Tokyo</p>
-          <h1 class="display">One university. Many cities. One club.</h1>
-          <p>Minerva FC is Minerva's football club. Every level, every Friday, against the locals wherever we land.</p>
-          <div class="hero__cta">
-            <a class="btn btn--gold" href="join.html">Join the squad <i>→</i></a>
-            <a class="btn btn--line" href="{last['report']}">Latest: we beat TUJ</a>
-          </div>
-        </div>
-        <button class="sound" id="sound" type="button" aria-pressed="false">{SOUND_ICON}<span class="label">Hear the huddle</span></button>
-      </section>
-
-      <section class="strip" aria-label="Matchday">
-        <div class="wrap">
-          <div class="strip__cell">
-            <p class="kicker strip__label">Last result · {last['comp']}</p>
-            <div class="fixture">
-              <div class="fixture__team"><img src="pack/logo/svg/mark/minerva-mark-white.svg" alt="" />Minerva FC</div>
-              <span class="result result--w">WIN</span>
-              <div class="fixture__team">{last['opp']}<span class="badge-text">{last['opp_short']}</span></div>
-            </div>
-            <p class="strip__meta">{last['date'][2]} {last['date'][0]} {last['date'][1]} · {last['venue']}</p>
-          </div>
-          <div class="strip__cell">
-            <p class="kicker strip__label">Next up</p>
-            <p class="strip__next">Next game drops in the Telegram</p>
-            <a class="link-arrow" href="{LINKS['telegram']}" target="_blank" rel="noopener" style="color:var(--gold)">Get the dates <i>→</i></a>
-          </div>
-          <div class="strip__cell">
-            <p class="kicker strip__label">Tokyo 2026 so far</p>
-            <div class="stats">
-              <div class="stat"><b>4</b><span>Games<br />played</span></div>
-              <div class="stat"><b>55+</b><span>Players across<br />our games</span></div>
-              <div class="stat"><b>1</b><span>Partner,<br />MATCH Tokyo</span></div>
-            </div>
-          </div>
+      <h1 class="sr-only">Minerva FC</h1>
+      <section class="covers" aria-label="Featured stories">
+        {''.join(cover_story(story, i) for i, story in enumerate(stories))}
+        <div class="cover__pager wrap" data-pager hidden>
+          <button type="button" data-story-prev aria-label="Previous story">←</button>
+          <span class="cover__index" aria-live="polite"><b data-story-index>01</b> / {len(stories):02}</span>
+          <button type="button" data-story-next aria-label="Next story">→</button>
         </div>
       </section>
-
-      <section class="section">
+      <section class="matchbar" aria-label="Match centre">
+        <div class="wrap matchbar__grid">
+          <a class="matchbar__heading" href="matches.html"><span class="kicker">Tokyo 2026</span><h2>Match centre</h2></a>
+          <a class="matchbar__result" href="{last['report']}">
+            <span class="matchbar__meta">Latest result <i> / </i> {day} {mon}</span>
+            <span class="matchbar__teams"><img src="pack/logo/svg/mark/minerva-mark-gold.svg" alt="" /> Minerva FC <b>{last['result'][2]}</b> {last.get('opp_short', last['opp'])}</span>
+          </a>
+          <div class="matchbar__next"><span class="matchbar__meta">Next fixture</span><a href="{LINKS['telegram']}" target="_blank" rel="noopener">Get match updates <i>↗</i></a></div>
+          <a class="matchbar__more" href="matches.html">All matches <i>→</i></a>
+        </div>
+      </section>
+      <section class="section section--paper">
         <div class="wrap">
           <div class="section__head">
-            <h2 class="display section__title">Latest <em>news</em></h2>
+            <h2 class="display section__title">Club news</h2>
             <a class="link-arrow" href="news.html">All news <i>→</i></a>
           </div>
-          <div class="news news--feature">{''.join(news_card(n, big=(i == 0)) for i, n in enumerate(NEWS[:5]))}
-          </div>
+          <div class="news">{''.join(news_card(n) for n in NEWS[:3])}</div>
         </div>
       </section>
-
-      <section class="section section--black">
+      <section class="section filmroom">
         <div class="wrap">
-          <div class="section__head">
-            <div>
-              <h2 class="display section__title">Inside the <em>huddle</em></h2>
-              <p class="section__sub">Matchday at the MATCH Tokyo Cup, 23 November. Turn the sound up for the chant.</p>
-            </div>
-            <a class="link-arrow" href="gallery.html#video">All video <i>→</i></a>
-          </div>
-          <div class="reel">
-            <div class="clip"><video controls playsinline preload="none" poster="media/video/chant.jpg"><source src="media/video/chant.mp4" type="video/mp4" /></video><span class="kicker clip__label">The chant</span></div>
-            <div class="reel__side">
-              <div class="clip"><video controls playsinline preload="none" poster="media/video/warmup.jpg"><source src="media/video/warmup.mp4" type="video/mp4" /></video><span class="kicker clip__label">Before kick-off</span></div>
-              <div class="clip"><video controls playsinline preload="none" poster="media/video/match.jpg"><source src="media/video/match.mp4" type="video/mp4" /></video><span class="kicker clip__label">In play</span></div>
-            </div>
+          <div class="section__head"><h2 class="display section__title">Inside the huddle</h2><a class="link-arrow" href="gallery.html#video">All films <i>→</i></a></div>
+          <div class="filmroom__grid">
+            <div class="clip"><video aria-label="Minerva FC's cup matchday chant" controls playsinline preload="none" poster="media/video/chant.jpg"><source src="media/video/chant.mp4" type="video/mp4" /></video></div>
+            <div class="filmroom__copy"><p class="kicker">Matchday film · 23 Nov 2026</p><h3>Hands in.</h3><p>Seven players, one chant. Join the huddle at the MATCH Tokyo Cup.</p><a class="link-arrow" href="gallery.html#2026-11-23-cup">Cup photo album <i>→</i></a></div>
           </div>
         </div>
       </section>
-
 {squad_home()}
-      <section class="section section--green">
-        <div class="wrap split">
-          <div>
-            <p class="kicker" style="color:var(--gold)">The club</p>
-            <blockquote class="bigquote reveal">{QUOTE[0]}</blockquote>
-            <cite class="kicker">{QUOTE[1]}</cite>
-          </div>
-          <div class="reveal">
-            <p>Minerva FC started in Buenos Aires, where M27s and M29s played together. In Tokyo it became an official Student Initiative, and now plays every week against local players through our partners at MATCH Tokyo.</p>
-            <p>It's open to every Minervan, whatever your level, and it goes wherever Minerva goes.</p>
-            <a class="btn btn--white" href="club.html">Our story <i>→</i></a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section--black">
-        <div class="wrap">
-          <div class="section__head">
-            <h2 class="display section__title">Gallery</h2>
-            <a class="link-arrow" href="gallery.html">All photos <i>→</i></a>
-          </div>
-          <div class="mosaic">{mosaic_html}</div>
-        </div>
-      </section>
-
-      <section class="section on-light">
-        <div class="wrap">
-          <div class="partner reveal">
-            <div class="partner__logo">Match<br />Tokyo</div>
-            <div>
-              <p class="kicker">Club partner</p>
-              <h3>MATCH Tokyo</h3>
-              <p>A football community that runs games and friendlies across the city. Its founder, Matthew Chadwell, has backed Minerva FC since our first game, from pitch costs to finding us opponents.</p>
-            </div>
-            <a class="btn btn--black" href="{LINKS['matchtokyo']}" target="_blank" rel="noopener">Visit <i>→</i></a>
-          </div>
-        </div>
-      </section>
 {join_band()}"""
-    page("index.html", "Minerva FC · One university. Many cities. One club.",
-         "Minerva FC is Minerva University's football club. Every level, every Friday, against the locals wherever we land. Now playing in Tokyo.",
-         "index.html", body, extra=lightbox())
+    page("index.html", "Minerva FC · Football Club", "Match reports, fixtures and films from Minerva University's football club in Tokyo.", "index.html", body, image=photo(stories[0]["gallery"], stories[0]["cover"]["photo"]))
 
 
 def squad_home():
@@ -669,14 +605,15 @@ def squad_home():
 """
 
 
-def pagehead(kicker, title, sub, img=None, base="", cls=""):
+def pagehead(kicker, title, sub, img=None, base="", cls="", action=None):
     bg = f'<div class="pagehead__bg"><img src="{photo(*img, base)}" alt="" /></div>' if img else ""
     return f"""
-      <section class="pagehead {cls}">{bg}
+      <section class="pagehead {cls}{" pagehead--photo" if img else ""}">{bg}
         <div class="wrap">
           <span class="kicker">{kicker}</span>
           <h1 class="display">{title}</h1>
           {f'<p>{sub}</p>' if sub else ''}
+          {f'<a class="btn btn--gold pagehead__action" href="{action[1]}">{action[0]} <i aria-hidden="true">↗</i></a>' if action else ''}
         </div>
       </section>"""
 
@@ -685,7 +622,7 @@ def news_page():
     body = pagehead("Minerva FC", "News", "Match reports and club news from Tokyo.", ("2026-11-23-cup", "minerva6")) + f"""
       <section class="section section--paper">
         <div class="wrap">
-          <div class="news">{''.join(news_card(n) for n in NEWS)}
+          <div class="news news--archive">{''.join(news_card(n, big=(i == 0)) for i, n in enumerate(NEWS))}
           </div>
         </div>
       </section>
@@ -733,7 +670,7 @@ def article_pages():
       <section class="section section--paper">
         <div class="wrap">
           <div class="section__head"><h2 class="display section__title">More <em>news</em></h2><a class="link-arrow" href="{base}news.html">All news <i>→</i></a></div>
-          <div class="news" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">{''.join(news_card(m, base) for m in more)}
+          <div class="news" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">{''.join(news_card(m, base) for m in more)}
           </div>
         </div>
       </section>
@@ -752,7 +689,15 @@ def matches_page():
         f'<div class="results__month"><h3>{mon}</h3></div>' + "".join(match_row(m) for m in ms) for mon, ms in months
     )
     body = pagehead("Tokyo 2026", "Matches", "Every game we've played in Tokyo, newest first.", ("2026-11-23-cup", "minerva8")) + f"""
-      <section class="section section--paper">
+      <nav class="matchnav" aria-label="Match centre sections"><div class="wrap"><a href="#results">Results ↓</a><a href="#next-fixture">Next fixture ↓</a></div></nav>
+      <section id="results" class="section">
+        <div class="wrap">
+          <div class="section__head"><h2 class="display section__title">Results</h2></div>
+          <div class="results">{rows}
+          </div>
+        </div>
+      </section>
+      <section id="next-fixture" class="section section--paper">
         <div class="wrap">
           <div class="next">
             <div class="next__copy">
@@ -769,13 +714,6 @@ def matches_page():
         </div>
       </section>
 
-      <section class="section">
-        <div class="wrap">
-          <div class="section__head"><h2 class="display section__title">Results</h2></div>
-          <div class="results">{rows}
-          </div>
-        </div>
-      </section>
 {join_band()}"""
     page("matches.html", "Matches · Minerva FC", "Minerva FC fixtures and results in Tokyo.", "matches.html", body)
 
@@ -858,12 +796,12 @@ def gallery_page():
               <h2 class="display">Video</h2>
               <p>MATCH Tokyo 5-a-side Cup · 23 Nov 2026 · Filmed by the squad</p>
             </div>
-            <div class="reel" style="grid-template-columns:1fr 1fr">{''.join(f'<div class="clip"><video controls playsinline preload="none" poster="media/video/{v}.jpg"><source src="media/video/{v}.mp4" type="video/mp4" /></video><span class="kicker clip__label">{label}</span></div>' for v, label in clips)}</div>
+            <div class="reel reel--archive">{''.join(f'<div class="clip"><video controls playsinline preload="none" poster="media/video/{v}.jpg"><source src="media/video/{v}.mp4" type="video/mp4" /></video><span class="kicker clip__label">{label}</span></div>' for v, label in clips)}</div>
           </section>"""
     body = pagehead("Tokyo 2026", "Gallery", "Every matchday so far, in photos and video.", ("2026-10-23-yoyogi", "dsc03310")) + f"""
       <nav class="tabs" aria-label="Filter by game"><div class="wrap">{tabs}</div></nav>
       <section class="section section--black">
-        <div class="wrap">{video}{groups}
+        <div class="wrap">{groups}{video}
         </div>
       </section>
 {join_band()}"""
@@ -951,7 +889,7 @@ def club_page():
 
 
 def join_page():
-    body = pagehead("Join Minerva FC", "Come and play", "Every Minervan is welcome, whatever your level. Here's how it works.", ("2026-11-23-cup", "minerva")) + f"""
+    body = pagehead("Join Minerva FC", "Come and play", "Every Minervan is welcome, whatever your level. Here's how it works.", ("2026-11-23-cup", "minerva"), action=("Join the Telegram group", LINKS["telegram"])) + f"""
       <section class="section">
         <div class="wrap">
           <div class="facts">
