@@ -14,44 +14,46 @@
     <meta property="og:url" content="https://minervafc.hyuwa.dev/brand/print.html" />
     <meta property="og:image" content="https://minervafc.hyuwa.dev/pack/icons/social-avatar-1080.png" />
     <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#0a2b20" />
+    <meta name="theme-color" content="#141b17" />
     <link rel="canonical" href="https://minervafc.hyuwa.dev/brand/print.html" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Archivo:wdth,wght@112,600&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="../fonts/anton.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../css/site.css" />
     <link rel="stylesheet" href="../css/brand.css" />
     <link rel="icon" type="image/png" sizes="32x32" href="../pack/icons/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="64x64" href="../pack/icons/favicon-64.png" />
     <link rel="apple-touch-icon" href="../pack/icons/apple-touch-icon-180.png" />
   </head>
   <body>
-    <div class="grain" aria-hidden="true"></div>
 
-    <header class="nav glass" id="nav">
-      <a href="./" class="nav__logo" aria-label="Minerva FC brand pack, overview">
-        <img src="../pack/logo/svg/mark/minerva-mark-gold.svg" alt="" width="20" height="24" />
-        <span class="serif">Minerva FC</span>
-      </a>
-      <nav class="nav__links" id="nav-links" aria-label="Pages"><a href="logo.html">Logo</a><a href="icons.html">Icons</a><a href="print.html" aria-current="page">Print</a><a href="colour.html">Colour</a><a href="type.html">Type</a></nav>
-      <a href="../" class="nav__home mono">← Club site</a>
-      <a href="../pack/zip/minerva-fc-brand-pack.zip" download class="btn btn--small btn--primary">Download all</a>
-      <button class="nav__burger" id="nav-burger" aria-label="Menu" aria-expanded="false">
-        <i></i><i></i>
-      </button>
-    </header>
+    <a class="skip" href="#top">Skip to content</a>
+    <div class="strap"><div class="frame"><span><i class="japan" aria-hidden="true"></i> Tokyo, Japan</span>
+      <span>Minerva University · Student football</span></div></div>
+    <header class="mast"><div class="frame">
+      <a class="identity" href="../index.html" aria-label="Minerva FC home"><img src="../pack/logo/svg/mark/minerva-mark-black.svg" width="38" height="44" alt="">Minerva FC</a>
+      <nav class="desktopnav" aria-label="Primary"><a href="../news.html">News</a><a href="../matches.html">Match centre</a><a href="../squad.html">Squad</a><a href="../gallery.html">Gallery</a><a href="../club.html">The club</a></nav>
+      <div class="mast-actions"><button type="button" class="iconbtn" data-open="search-panel" aria-label="Search the site"><i class="lens" aria-hidden="true"></i></button>
+      <a class="join-link" href="../join.html">Join the club <span aria-hidden="true">↗</span></a>
+      <button class="iconbtn mobile-menu" type="button" aria-label="Open navigation" data-open="menu-panel"><i class="menu-lines" aria-hidden="true"></i></button></div>
+    </div></header>
+    <dialog class="panel" id="menu-panel" aria-labelledby="menu-title">
+      <div class="panel-head"><strong id="menu-title">Explore Minerva FC</strong><button type="button" aria-label="Close navigation" data-close>×</button></div>
+      <nav class="panel-nav" aria-label="Mobile navigation"><a href="../index.html">Home</a><a href="../news.html">News</a><a href="../matches.html">Match centre</a><a href="../squad.html">Squad</a><a href="../gallery.html">Gallery</a><a href="../club.html">The club</a><a href="../join.html">Join the club</a><a href="../brand/">Brand library</a></nav>
+    </dialog>
+    <dialog class="panel search-panel" id="search-panel" aria-labelledby="search-title" data-base="../">
+      <div class="panel-head"><h2 id="search-title">Search the club</h2><button type="button" aria-label="Close search" data-close>×</button></div>
+      <label class="searchbox"><i class="lens" aria-hidden="true"></i><input type="search" placeholder="Search matches, places, photos…" aria-label="Search matches, places and photos" autocomplete="off"></label>
+      <p class="micro" data-search-status role="status"></p><ul class="search-results"></ul>
+    </dialog>
+    <main id="top" class="library">
+      <nav class="library-nav" aria-label="Brand library"><div class="frame"><a href="./">Brand library</a><a href="logo.html">Logo</a><a href="icons.html">Icons</a><a href="print.html" aria-current="page">Print</a><a href="colour.html">Colour</a><a href="type.html">Type</a></div></nav>
 
-    <main id="top">
-
-      <section class="page-head">
+      <section class="section-intro frame">
         <p class="section__eyebrow mono reveal">03 · Print</p>
         <h1 class="page-head__title reveal">Print, <em class="serif">ready to go</em></h1>
         <p class="section__sub reveal">Download the PDF, or open the live page and print it yourself (Print → Save as PDF) to match your paper.</p>
       </section>
 
-      <div class="lib">
+      <div class="lib frame">
         <aside class="dir" aria-label="Directory">
           <details class="dir__box glass-soft" open id="dir">
             <summary class="dir__summary mono"><span>minerva-fc/</span><i aria-hidden="true">+</i></summary>
@@ -122,16 +124,13 @@
       </div>
     </main>
 
-    <footer class="footer">
-      <div class="footer__inner">
-        <p class="mono">Minerva FC · brand pack · <span data-year>2026</span></p>
-        <nav class="footer__links mono" aria-label="More">
-          <a href="../pack/README.md" download>README.md</a>
-          <a href="../pack/zip/minerva-fc-brand-pack.zip" download>Everything (.zip)</a>
-          <a href="../">← Minerva FC home</a>
-        </nav>
-      </div>
-    </footer>
+    <footer class="colophon"><div class="frame">
+      <div class="foot-top"><a class="foot-name" href="../index.html">Minerva FC</a>
+      <nav aria-label="Club links"><a href="../news.html">News</a><a href="../matches.html">Match centre</a><a href="../squad.html">Squad</a><a href="../gallery.html">Gallery</a><a href="../club.html">The club</a><a href="../join.html">Join the club</a></nav>
+      <nav aria-label="Connect"><a href="https://t.me/+DzLqBHH04WA5MmZk">Telegram ↗</a><a href="https://www.instagram.com/_minervafc/">Instagram ↗</a>
+      <a href="https://community.minerva.edu/ventures/114045">Community Portal ↗</a><a href="../brand/">Brand library</a></nav></div>
+      <div class="fine"><p>Minerva FC is a Student Initiative at Minerva University, not the university’s official team. Photography by Molly Shiroishi, @shiroishi_photo and club members.</p>
+      <a href="https://www.hyuwa.dev/">Site by hyuwa.dev ↗</a></div></div></footer>
 
     <dialog class="viewer" id="viewer" aria-label="Preview">
       <div class="viewer__bar">
@@ -150,10 +149,7 @@
     <button class="to-top glass" id="to-top" aria-label="Back to top">↑</button>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <!-- prerender pages on hover so moving between them is instant -->
-    <script type="speculationrules">
-      { "prerender": [{ "where": { "selector_matches": ".nav__links a, .pager__link, .tour__card, .dir__tree a, .nav__logo" }, "eagerness": "moderate" }] }
-    </script>
+    <script src="../js/site.js" defer></script>
     <script src="../js/brand.js" defer></script>
   </body>
 </html>

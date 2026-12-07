@@ -14,49 +14,22 @@
     <meta property="og:url" content="https://minervafc.hyuwa.dev/{{CANONICAL}}" />
     <meta property="og:image" content="https://minervafc.hyuwa.dev/pack/icons/social-avatar-1080.png" />
     <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#0a2b20" />
+    <meta name="theme-color" content="#141b17" />
     <link rel="canonical" href="https://minervafc.hyuwa.dev/{{CANONICAL}}" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Archivo:wdth,wght@112,600&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="../fonts/anton.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/site.css" />
     <link rel="stylesheet" href="css/brand.css" />
     <link rel="icon" type="image/png" sizes="32x32" href="pack/icons/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="64x64" href="pack/icons/favicon-64.png" />
     <link rel="apple-touch-icon" href="pack/icons/apple-touch-icon-180.png" />
   </head>
   <body>
-    <div class="grain" aria-hidden="true"></div>
-
-    <header class="nav glass" id="nav">
-      <a href="./" class="nav__logo" aria-label="Minerva FC brand pack, overview">
-        <img src="pack/logo/svg/mark/minerva-mark-gold.svg" alt="" width="20" height="24" />
-        <span class="serif">Minerva FC</span>
-      </a>
-      <nav class="nav__links" id="nav-links" aria-label="Pages">{{NAV}}</nav>
-      <a href="../" class="nav__home mono">← Club site</a>
-      <a href="{{ZIP_ALL}}" download class="btn btn--small btn--primary">Download all</a>
-      <button class="nav__burger" id="nav-burger" aria-label="Menu" aria-expanded="false">
-        <i></i><i></i>
-      </button>
-    </header>
-
-    <main id="top">
+{{HEADER}}
+    <main id="top" class="library">
+      <nav class="library-nav" aria-label="Brand library"><div class="frame"><a href="./">Brand library</a>{{NAV}}</div></nav>
 {{MAIN}}
     </main>
-
-    <footer class="footer">
-      <div class="footer__inner">
-        <p class="mono">Minerva FC · brand pack · <span data-year>2026</span></p>
-        <nav class="footer__links mono" aria-label="More">
-          <a href="{{README}}" download>README.md</a>
-          <a href="{{ZIP_ALL}}" download>Everything (.zip)</a>
-          <a href="../">← Minerva FC home</a>
-        </nav>
-      </div>
-    </footer>
+{{FOOTER}}
 
     <dialog class="viewer" id="viewer" aria-label="Preview">
       <div class="viewer__bar">
@@ -75,10 +48,7 @@
     <button class="to-top glass" id="to-top" aria-label="Back to top">↑</button>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <!-- prerender pages on hover so moving between them is instant -->
-    <script type="speculationrules">
-      { "prerender": [{ "where": { "selector_matches": ".nav__links a, .pager__link, .tour__card, .dir__tree a, .nav__logo" }, "eagerness": "moderate" }] }
-    </script>
+    <script src="js/site.js" defer></script>
     <script src="js/brand.js" defer></script>
   </body>
 </html>
